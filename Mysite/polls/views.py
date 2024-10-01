@@ -1,8 +1,7 @@
-#from django.shortcuts import render
-
-# Create your views here.
-from django.http import HttpResponse
+from django.shortcuts import render, HttpResponse
+from .models import Question
 
 
 def index(request):
-    return HttpResponse("Hello, world. You're at the polls index.")
+    question = Question.objects.all()
+    return render(request, "polls.html", {"Question": question})

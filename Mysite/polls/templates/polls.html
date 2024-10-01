@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}
+  Django App
+{% endblock %}
+{% block content %}
+<p> Here are some pools </p>
+  {% for question in Question %}
+    <li>
+      <p> Pregunta {{ question.question_text }}</p>
+    </li>
+  {% endfor %}
+{% endblock %}
