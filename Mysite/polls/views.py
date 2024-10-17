@@ -4,4 +4,4 @@ from .models import Question
 
 def index(request):
     question = Question.objects.all()
-    return render(request, "polls.html", {"Question": question})
+    return render(request, "famosos.html", {"Question": question})
