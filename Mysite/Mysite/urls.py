@@ -21,5 +21,6 @@ urlpatterns = [
     path("", include("home.urls")),
     path("home/", include("home.urls")),
     path("polls/", include("polls.urls")),
+    path("ilustres/", include("ilustres.urls")),
     path('admin/', admin.site.urls),
 ]
