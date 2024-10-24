@@ -1,7 +1,9 @@
 from django.shortcuts import render, HttpResponse
 from .models import Question
+from .models import Choice
 
 
 def index(request):
     question = Question.objects.all()
-    return render(request, "polls.html", {"Question": question})
+    choices = Choice.objects.all()
+    return render(request, "polls.html", {"Question": question, "Choices": choices})

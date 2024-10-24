@@ -1,13 +1,14 @@
 {% extends "base.html" %}
 {% load static %}
-{% block title %}
-  Django App
-{% endblock %}
+{% block title %}Django App{% endblock title %}
 {% block content %}
-<p> Here are some pools </p>
+  <p>Here are some pools</p>
   {% for question in Question %}
     <li>
-      <p> Pregunta {{ question.question_text }}</p>
+      Pregunta: "{{ question.question_text }}"
+      <ul>
+        {% for choices in Choices %}<li>Respuesta: "{{ choices.choice_text }}"</li>{% endfor %}
+      </ul>
     </li>
   {% endfor %}
-{% endblock %}
+{% endblock content %}
