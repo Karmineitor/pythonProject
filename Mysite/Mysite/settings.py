@@ -45,6 +45,8 @@ INSTALLED_APPS = [
     "ilustres",
     "django_icons",
     "django_bootstrap5",
+    "rest_framework",
+    "coreapi",
 ]
 
 MIDDLEWARE = [
@@ -135,4 +137,7 @@ DJANGO_ICONS = {
     "ICONS": {
         "edit": {"name": "fa-solid fa-pencil"},
     },
+}
+REST_FRAMEWORK = {
+    "DEFAULT_SCHEMA_CLASS": "rest_framework.schemas.coreapi.AutoSchema",
 }

@@ -17,12 +17,12 @@
   </head>
   <body>
     <nav class="navbar navbar-expand-lg navbar-light bg-light">
-      <a class="navbar-brand" href="{% url 'home:default_home' %}">HefestoSoft</a>
+      <a class="navbar-brand" href="{% url 'hi_home:default_home' %}">HefestoSoft</a>
       <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
       <div class="collapse navbar-collapse" id="navbarNav">
         <ul class="navbar-nav">
           <li class="nav-item">
-            <a class="nav-link" href="{% url 'home:default_home' %}">Home</a>
+            <a class="nav-link" href="{% url 'hi_home:default_home' %}">Home</a>
           </li>
           <li class="nav-item active">
             <a class="nav-link" href="{% url 'ilustres:index' %}">Personas Famosas</a>
@@ -32,7 +32,7 @@
           </li>
         </ul>
       </div>
-      <a href="{% url 'home:default_home' %}"> <button type="submit" class="btn btn-primary">
+      <a href="{% url 'hi_home:default_home' %}"> <button type="submit" class="btn btn-primary">
         <i class="fa-regular fa-circle-user fa-xl"></i> User
       </button></a>
     </nav>
