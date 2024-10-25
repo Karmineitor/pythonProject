@@ -1,7 +1,90 @@
 {% extends "base.html" %}
 {% block title %}
   Django App
-{% endblock %}
+{% endblock title %}
 {% block content %}
-<p> this is the home page <p>
-{% endblock %}
+<style>
+
+  body {
+    font-family: "Open Sans", sans-serif;
+  }
+  h2 {
+    color: #333;
+    text-align: center;
+    text-transform: uppercase;
+    font-family: "Roboto", sans-serif;
+    font-weight: bold;
+    position: relative;
+  }
+  h2::after {
+    content: "";
+    width: 100px;
+    position: absolute;
+    margin: 0 auto;
+    height: 3px;
+    background: #8fbc54;
+    left: 0;
+    right: 0;
+    bottom: -10px;
+  }
+  .carousel {
+    padding: 0 20px;
+  }
+  .carousel .carousel-item {
+    padding: 20px;
+    font-size: 14px;
+    text-align: center;
+    overflow: hidden;
+    min-height: 290px;
+  }
+  .carousel-control-next-icon,
+  .carousel-control-prev-icon {
+    width: 5vw;
+    height: 5vw;
+  }
+</style>
+<div class="container-xl">
+	<div class="row">
+		<div class="col-lg-8 mx-auto">
+			<h2>Contenidos</h2>
+			<div id="carouselExampleIndicators" class="carousel slide" data-ride="carousel">
+				<!-- Carousel indicators -->
+				<div class="carousel-indicators">
+          <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+          <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="1" aria-label="Slide 2"></button>
+        </div>
+				<!-- Wrapper for carousel items -->
+				<div class="carousel-inner">
+          <div class="carousel-item active" data-interval="20">
+            <img src="https://www.gob.mx/cms/uploads/image/file/508788/CHIS.EXP.M12.V5.0087__retrato_de_Porfirio_D_az_.jpg" 
+            class="d-block w-100" alt="..."
+            height="450px">
+            <h3>Personajes Ilustres</h3>
+            <p>Un compendio de personajes Ilustres</p>
+            <p class="overview"><b>Porfirio Días</b>, Imagen: Wikipedia</p>
+          </div>
+          <div class="carousel-item" data-interval="2000">
+            <img src="https://fermatta.edu.mx/wp-content/uploads/Thumbnail-Image-Palacio-de-Bellas-Artes-fermatta.edu_.mx_.jpg" 
+            class="d-block w-100" alt="..."
+            height="450px">
+            <h3>Obras y Trabajos</h3>
+            <p>Un compendio de Estructuras  y Estudios</p>
+            <p class="overview"><b>Bellas Artes</b>, Imagen: Wikipedia</p>
+          </div>
+        </div>
+				<!-- Carousel controls -->
+				<button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="next">
+          <span class="carousel-control-next-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Next</span>
+        </button>
+				<!-- End Carousel controls -->
+			</div>
+		</div>
+	</div>
+</div>
+
+{% endblock content %}
