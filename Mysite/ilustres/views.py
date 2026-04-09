@@ -11,7 +11,7 @@ def index(request):
     al template famosos.html bajo la clave 'IlustresModel'.
     """
     ilustresModel = IlustresModel.objects.all()
-    return render(request, "famosos.html", {"IlustresModel": ilustresModel})
+    return render(request, "ilustres/famosos.html", {"IlustresModel": ilustresModel})
 
 
 class IlustresViewSet(viewsets.ModelViewSet):
