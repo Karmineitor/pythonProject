@@ -24,5 +24,6 @@ urlpatterns = [
     path("polls/", include("polls.urls")),
     path("ilustres/", include("ilustres.urls")),
     path('admin/', admin.site.urls),
-    path('docs/', include_docs_urls(title='My API title'))
+    path('docs/', include_docs_urls(title='My API title')),
+    path('accounts/', include('allauth.urls')),
 ]

@@ -1,5 +1,7 @@
-from django.shortcuts import render
+from django.shortcuts import render, redirect
+from django.contrib.auth.decorators import login_required
 from .models import IlustresModel
+from .forms import IlustresForm
 from rest_framework import viewsets
 from .serializer import IlustresSerializer
 
@@ -12,6 +14,22 @@ def index(request):
     """
     ilustresModel = IlustresModel.objects.all()
     return render(request, "ilustres/famosos.html", {"IlustresModel": ilustresModel})
+
+
+@login_required
+def agregar(request):
+    """Muestra el formulario para agregar un nuevo personaje ilustre.
+
+    Solo accesible para usuarios autenticados. Redirige al login si no hay sesión.
+    """
+    if request.method == 'POST':
+        form = IlustresForm(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect('ilustres:index')
+    else:
+        form = IlustresForm()
+    return render(request, 'ilustres/agregar.html', {'form': form})
 
 
 class IlustresViewSet(viewsets.ModelViewSet):

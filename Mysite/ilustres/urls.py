@@ -8,5 +8,6 @@ router.register(r'ilustres', views.IlustresViewSet)
 
 urlpatterns = [
     path("", views.index, name="index"),
+    path("agregar/", views.agregar, name="agregar"),
     path("api/", include(router.urls)),
 ]
