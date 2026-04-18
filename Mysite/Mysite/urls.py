@@ -21,7 +21,7 @@ from rest_framework.documentation import include_docs_urls
 urlpatterns = [
     path("", include("home.urls")),
     path("home/", include("home.urls")),
-    path("polls/", include("polls.urls")),
+    path("ilustres/obras/", include("polls.urls")),
     path("ilustres/", include("ilustres.urls")),
     path('admin/', admin.site.urls),
     path('docs/', include_docs_urls(title='My API title')),

@@ -52,14 +52,14 @@
         </ul>
       <div class="collapse navbar-collapse" id="navbarNav">
         <ul class="navbar-nav ms-auto">
-          <li class="nav-item">
-            <a class="nav-link" href="{% url 'hi_home:default_home' %}">Home</a>
-          </li>
-          <li class="nav-item active">
-            <a class="nav-link" href="{% url 'ilustres:index' %}">Personas Famosas</a>
+<li class="nav-item active">
+            <a class="nav-link" href="{% url 'ilustres:index' %}">Personajes Ilustres</a>
           </li>
           <li class="nav-item">
-            <a class="nav-link" href="{% url 'polls:index' %}">Encuestas</a>
+            <span class="nav-link disabled px-0">|</span>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{% url 'polls:index' %}">Obras y Trabajos</a>
           </li>
         </ul>
       </div>
