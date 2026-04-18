@@ -9,8 +9,8 @@ from ilustres.models import IlustresModel
 
 
 def home(request):
-    ilustresModel = IlustresModel.objects.all()
-    return render(request, "home/home.html", {"IlustresModel": ilustresModel})
+    from django.shortcuts import redirect
+    return redirect('ilustres:index')
 
 
 @csrf_exempt
