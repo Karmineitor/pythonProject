@@ -10,9 +10,9 @@ from .models import UserProfile
 stripe.api_key = settings.STRIPE_SECRET_KEY
 
 TOKEN_PACKAGES = [
-    {'id': 'pkg_10',  'tokens': 10,  'price_cents': 500,  'price_display': '$5.00'},
-    {'id': 'pkg_50',  'tokens': 50,  'price_cents': 2000, 'price_display': '$20.00'},
-    {'id': 'pkg_100', 'tokens': 100, 'price_cents': 3500, 'price_display': '$35.00'},
+    {'id': 'pkg_10',  'tokens': 10,  'price_cents': 500,  'price_display': '$5.00 MXN'},
+    {'id': 'pkg_50',  'tokens': 50,  'price_cents': 2000, 'price_display': '$20.00 MXN'},
+    {'id': 'pkg_100', 'tokens': 100, 'price_cents': 3500, 'price_display': '$35.00 MXN'},
 ]
 
 
@@ -32,7 +32,7 @@ def create_checkout_session(request):
         payment_method_types=['card'],
         line_items=[{
             'price_data': {
-                'currency': 'usd',
+                'currency': 'mxn',
                 'unit_amount': package['price_cents'],
                 'product_data': {'name': f"{package['tokens']} Tokens — Personajes Ilustres"},
             },
