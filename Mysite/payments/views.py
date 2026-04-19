@@ -10,9 +10,9 @@ from .models import UserProfile
 stripe.api_key = settings.STRIPE_SECRET_KEY
 
 TOKEN_PACKAGES = [
-    {'id': 'pkg_10',  'tokens': 10,  'price_cents': 500,  'price_display': '$5.00 MXN'},
-    {'id': 'pkg_50',  'tokens': 50,  'price_cents': 2000, 'price_display': '$20.00 MXN'},
-    {'id': 'pkg_100', 'tokens': 100, 'price_cents': 3500, 'price_display': '$35.00 MXN'},
+    {'id': 'pkg_10',  'tokens': 10,  'price_cents': 1000,  'price_display': '$10.00 MXN'},
+    {'id': 'pkg_50',  'tokens': 50,  'price_cents': 4000,  'price_display': '$40.00 MXN'},
+    {'id': 'pkg_100', 'tokens': 100, 'price_cents': 7000,  'price_display': '$70.00 MXN'},
 ]
 
 
