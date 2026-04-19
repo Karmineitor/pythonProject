@@ -84,5 +84,12 @@
       {% endif %}
       {% block content %}{% endblock content %}
     </div>
+    <script>
+      document.querySelectorAll('.alert').forEach(function(alert) {
+        setTimeout(function() {
+          bootstrap.Alert.getOrCreateInstance(alert).close();
+        }, 1000);
+      });
+    </script>
   </body>
 </html>
