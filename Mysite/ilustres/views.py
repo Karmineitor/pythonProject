@@ -1,30 +1,29 @@
 from django.shortcuts import render, redirect
 from django.contrib.auth.decorators import login_required
+from django.contrib import messages
 from .models import IlustresModel
 from .forms import IlustresForm
 from rest_framework import viewsets
 from .serializer import IlustresSerializer
+from payments.models import UserProfile
 
 
 def index(request):
-    """Renderiza la página principal de Personajes Ilustres.
-
-    Recupera todos los personajes de la base de datos y los pasa
-    al template famosos.html bajo la clave 'IlustresModel'.
-    """
     ilustresModel = IlustresModel.objects.all()
     return render(request, "ilustres/famosos.html", {"IlustresModel": ilustresModel})
 
 
 @login_required
 def agregar(request):
-    """Muestra el formulario para agregar un nuevo personaje ilustre.
-
-    Solo accesible para usuarios autenticados. Redirige al login si no hay sesión.
-    """
+    profile, _ = UserProfile.objects.get_or_create(user=request.user)
+    if profile.tokens < 1:
+        messages.error(request, 'No tienes tokens suficientes. Compra tokens para agregar un personaje.')
+        return redirect('payments:select_package')
     if request.method == 'POST':
         form = IlustresForm(request.POST)
         if form.is_valid():
+            profile.tokens -= 1
+            profile.save()
             form.save()
             return redirect('ilustres:index')
     else:

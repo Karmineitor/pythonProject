@@ -100,7 +100,7 @@
 {% else %}
   <a href="https://www.hefestosoft.dev/accounts/login/" class="btn btn-success mb-3">+ Agregar personaje</a>
 {% endif %}
-<a href="#" class="btn btn-warning mb-3">+ Comprar Tokens</a>
+<a href="{% url 'payments:select_package' %}" class="btn btn-warning mb-3">+ Comprar Tokens</a>
 <div class="row row-cols-1 row-cols-md-3">
   {% for ilustresModel in IlustresModel %}
     <div class="col mb-4">

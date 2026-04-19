@@ -28,4 +28,5 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('docs/', include_docs_urls(title='My API title')),
     path('accounts/', include('allauth.urls')),
+    path('payments/', include('payments.urls')),
 ]

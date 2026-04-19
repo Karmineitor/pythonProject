@@ -1,0 +1,83 @@
+import stripe
+from django.conf import settings
+from django.contrib.auth.decorators import login_required
+from django.http import HttpResponse
+from django.shortcuts import render, redirect
+from django.views.decorators.csrf import csrf_exempt
+from django.views.decorators.http import require_POST
+from .models import UserProfile
+
+stripe.api_key = settings.STRIPE_SECRET_KEY
+
+TOKEN_PACKAGES = [
+    {'id': 'pkg_10',  'tokens': 10,  'price_cents': 500,  'price_display': '$5.00'},
+    {'id': 'pkg_50',  'tokens': 50,  'price_cents': 2000, 'price_display': '$20.00'},
+    {'id': 'pkg_100', 'tokens': 100, 'price_cents': 3500, 'price_display': '$35.00'},
+]
+
+
+@login_required
+def select_package(request):
+    return render(request, 'payments/select_package.html', {'packages': TOKEN_PACKAGES})
+
+
+@login_required
+def create_checkout_session(request):
+    pkg_id = request.POST.get('package_id')
+    package = next((p for p in TOKEN_PACKAGES if p['id'] == pkg_id), None)
+    if not package:
+        return redirect('payments:select_package')
+    base_url = request.build_absolute_uri('/').rstrip('/')
+    session = stripe.checkout.Session.create(
+        payment_method_types=['card'],
+        line_items=[{
+            'price_data': {
+                'currency': 'usd',
+                'unit_amount': package['price_cents'],
+                'product_data': {'name': f"{package['tokens']} Tokens — Personajes Ilustres"},
+            },
+            'quantity': 1,
+        }],
+        mode='payment',
+        success_url=base_url + '/payments/success/?session_id={CHECKOUT_SESSION_ID}',
+        cancel_url=base_url + '/payments/cancel/',
+        metadata={
+            'user_id': str(request.user.id),
+            'token_amount': str(package['tokens']),
+        },
+    )
+    return redirect(session.url, permanent=False)
+
+
+@login_required
+def payment_success(request):
+    return render(request, 'payments/success.html')
+
+
+@login_required
+def payment_cancel(request):
+    return render(request, 'payments/cancel.html')
+
+
+@csrf_exempt
+@require_POST
+def stripe_webhook(request):
+    payload = request.body
+    sig_header = request.headers.get('Stripe-Signature', '')
+    try:
+        event = stripe.Webhook.construct_event(payload, sig_header, settings.STRIPE_WEBHOOK_SECRET)
+    except (ValueError, stripe.error.SignatureVerificationError):
+        return HttpResponse(status=400)
+    if event.type == 'checkout.session.completed':
+        session = event.data.object
+        meta = session.metadata if session.metadata else {}
+        user_id = meta['user_id'] if 'user_id' in meta else None
+        token_amount = meta['token_amount'] if 'token_amount' in meta else None
+        if user_id and token_amount:
+            try:
+                profile = UserProfile.objects.get(user_id=int(user_id))
+                profile.tokens += int(token_amount)
+                profile.save()
+            except UserProfile.DoesNotExist:
+                pass
+    return HttpResponse(status=200)

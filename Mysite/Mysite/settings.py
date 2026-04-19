@@ -42,6 +42,7 @@ INSTALLED_APPS = [
     "home",
     "polls",
     "ilustres",
+    "payments",
     "django_icons",
     "django_bootstrap5",
     "rest_framework",
@@ -77,6 +78,7 @@ TEMPLATES = [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
+                'payments.context_processors.user_tokens',
             ],
         },
     },
@@ -148,6 +150,16 @@ REST_FRAMEWORK = {
 }
 
 SITE_ID = config('SITE_ID', default=2, cast=int)
+
+STRIPE_SECRET_KEY = config('STRIPE_SECRET_KEY', default='')
+STRIPE_PUBLISHABLE_KEY = config('STRIPE_PUBLISHABLE_KEY', default='')
+STRIPE_WEBHOOK_SECRET = config('STRIPE_WEBHOOK_SECRET', default='')
+
+from django.contrib.messages import constants as messages_constants
+MESSAGE_TAGS = {
+    messages_constants.ERROR: 'danger',
+    messages_constants.DEBUG: 'secondary',
+}
 LOGIN_REDIRECT_URL = '/'
 LOGOUT_REDIRECT_URL = '/'
 
