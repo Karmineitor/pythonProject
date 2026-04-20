@@ -5,7 +5,7 @@ from django.http import HttpResponse
 from django.shortcuts import render, redirect
 from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_POST
-from .models import UserProfile
+from .models import UserProfile, TokenTransaction
 
 stripe.api_key = settings.STRIPE_SECRET_KEY
 
@@ -78,6 +78,14 @@ def stripe_webhook(request):
                 profile = UserProfile.objects.get(user_id=int(user_id))
                 profile.tokens += int(token_amount)
                 profile.save()
+                TokenTransaction.objects.get_or_create(
+                    stripe_session_id=session.id,
+                    defaults={
+                        'user_id': int(user_id),
+                        'tokens': int(token_amount),
+                        'amount_cents': session.amount_total or 0,
+                    }
+                )
             except UserProfile.DoesNotExist:
                 pass
     return HttpResponse(status=200)
