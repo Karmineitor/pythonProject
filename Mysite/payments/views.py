@@ -1,5 +1,6 @@
 import stripe
 from django.conf import settings
+from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.http import HttpResponse
 from django.shortcuts import render, redirect
@@ -28,24 +29,28 @@ def create_checkout_session(request):
     if not package:
         return redirect('payments:select_package')
     base_url = request.build_absolute_uri('/').rstrip('/')
-    session = stripe.checkout.Session.create(
-        payment_method_types=['card'],
-        line_items=[{
-            'price_data': {
-                'currency': 'mxn',
-                'unit_amount': package['price_cents'],
-                'product_data': {'name': f"{package['tokens']} Tokens — Personajes Ilustres"},
+    try:
+        session = stripe.checkout.Session.create(
+            payment_method_types=['card'],
+            line_items=[{
+                'price_data': {
+                    'currency': 'mxn',
+                    'unit_amount': package['price_cents'],
+                    'product_data': {'name': f"{package['tokens']} Tokens — Personajes Ilustres"},
+                },
+                'quantity': 1,
+            }],
+            mode='payment',
+            success_url=base_url + '/payments/success/?session_id={CHECKOUT_SESSION_ID}',
+            cancel_url=base_url + '/payments/cancel/',
+            metadata={
+                'user_id': str(request.user.id),
+                'token_amount': str(package['tokens']),
             },
-            'quantity': 1,
-        }],
-        mode='payment',
-        success_url=base_url + '/payments/success/?session_id={CHECKOUT_SESSION_ID}',
-        cancel_url=base_url + '/payments/cancel/',
-        metadata={
-            'user_id': str(request.user.id),
-            'token_amount': str(package['tokens']),
-        },
-    )
+        )
+    except stripe.error.StripeError:
+        messages.error(request, 'Ocurrió un error al conectar con el servicio de pago. Intenta de nuevo.')
+        return redirect('payments:select_package')
     return redirect(session.url, permanent=False)
 
 
@@ -70,6 +75,8 @@ def stripe_webhook(request):
         return HttpResponse(status=400)
     if event.type == 'checkout.session.completed':
         session = event.data.object
+        if session.payment_status != 'paid':
+            return HttpResponse(status=200)
         meta = session.metadata if session.metadata else {}
         user_id = meta['user_id'] if 'user_id' in meta else None
         token_amount = meta['token_amount'] if 'token_amount' in meta else None

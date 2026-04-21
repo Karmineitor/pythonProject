@@ -1,9 +1,10 @@
 from django.shortcuts import render, redirect
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
+from django.db import transaction
 from .models import IlustresModel
 from .forms import IlustresForm
-from rest_framework import viewsets
+from rest_framework import viewsets, permissions
 from .serializer import IlustresSerializer
 from payments.models import UserProfile
 
@@ -22,9 +23,10 @@ def agregar(request):
     if request.method == 'POST':
         form = IlustresForm(request.POST)
         if form.is_valid():
-            profile.tokens -= 1
-            profile.save()
-            form.save()
+            with transaction.atomic():
+                profile.tokens -= 1
+                profile.save()
+                form.save()
             return redirect('ilustres:index')
     else:
         form = IlustresForm()
@@ -32,22 +34,6 @@ def agregar(request):
 
 
 class IlustresViewSet(viewsets.ModelViewSet):
-    """API REST para gestionar Personajes Ilustres.
-
-    Provee operaciones CRUD completas sobre IlustresModel.
-
-    Endpoints (bajo /ilustres/api/ilustres/):
-        GET    /          — Lista todos los personajes
-        POST   /          — Crea un nuevo personaje
-        GET    /{id}/     — Obtiene un personaje por ID
-        PUT    /{id}/     — Reemplaza un personaje por ID
-        PATCH  /{id}/     — Actualiza campos de un personaje por ID
-        DELETE /{id}/     — Elimina un personaje por ID
-
-    Campos del modelo:
-        src_image (str)                — URL de la imagen del personaje
-        nombre_completo_iluste (str)   — Nombre completo
-        descripcion_ilustre (str)      — Descripción o biografía breve
-    """
     queryset = IlustresModel.objects.all()
     serializer_class = IlustresSerializer
+    permission_classes = [permissions.IsAuthenticated]
