@@ -1,4 +1,4 @@
-from django.shortcuts import render, redirect
+from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from django.db import transaction
@@ -26,11 +26,42 @@ def agregar(request):
             with transaction.atomic():
                 profile.tokens -= 1
                 profile.save()
-                form.save()
+                personaje = form.save(commit=False)
+                personaje.usuario = request.user
+                personaje.save()
             return redirect('ilustres:index')
     else:
         form = IlustresForm()
     return render(request, 'ilustres/agregar.html', {'form': form})
+
+
+@login_required
+def editar(request, pk):
+    personaje = get_object_or_404(IlustresModel, pk=pk)
+    if personaje.usuario != request.user:
+        messages.error(request, 'No tienes permiso para editar este personaje.')
+        return redirect('ilustres:index')
+    if request.method == 'POST':
+        form = IlustresForm(request.POST, instance=personaje)
+        if form.is_valid():
+            form.save()
+            return redirect('ilustres:index')
+    else:
+        form = IlustresForm(instance=personaje)
+    return render(request, 'ilustres/agregar.html', {'form': form, 'editando': True})
+
+
+@login_required
+def eliminar(request, pk):
+    personaje = get_object_or_404(IlustresModel, pk=pk)
+    if personaje.usuario != request.user:
+        messages.error(request, 'No tienes permiso para eliminar este personaje.')
+        return redirect('ilustres:index')
+    if request.method == 'POST':
+        personaje.delete()
+        messages.success(request, 'Personaje eliminado correctamente.')
+        return redirect('ilustres:index')
+    return render(request, 'ilustres/confirmar_eliminar.html', {'personaje': personaje})
 
 
 class IlustresViewSet(viewsets.ModelViewSet):

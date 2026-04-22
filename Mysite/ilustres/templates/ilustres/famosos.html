@@ -114,7 +114,12 @@
           <h5 class="card-title">{{ ilustresModel.nombre_completo_iluste }}</h5>
           <p class="card-text">{{ ilustresModel.descripcion_ilustre }}</p>
         </div>
-        <a href="#" class="btn btn-primary">Ver más</a>
+        {% if user == ilustresModel.usuario %}
+        <div class="card-footer d-flex gap-2">
+          <a href="{% url 'ilustres:editar' ilustresModel.pk %}" class="btn btn-sm btn-outline-secondary flex-fill">Editar</a>
+          <a href="{% url 'ilustres:eliminar' ilustresModel.pk %}" class="btn btn-sm btn-outline-danger flex-fill">Eliminar</a>
+        </div>
+        {% endif %}
       </div>
     </div>
   {% endfor %}
