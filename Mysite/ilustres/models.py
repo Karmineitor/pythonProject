@@ -6,7 +6,7 @@ class IlustresModel(models.Model):
     objects = models.Manager()
     src_image = models.CharField(max_length=1024)
     nombre_completo_iluste = models.CharField(max_length=256)
-    descripcion_ilustre = models.CharField(max_length=2048)
+    descripcion_ilustre = models.TextField()
     usuario = models.ForeignKey(User, on_delete=models.SET_NULL, null=True, blank=True, related_name='personajes')
 
     def __str__(self):
