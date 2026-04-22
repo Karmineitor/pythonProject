@@ -103,6 +103,11 @@
 <a href="{% url 'payments:select_package' %}" class="btn btn-warning mb-3">+ Comprar Tokens</a>
 <div class="row row-cols-1 row-cols-md-3">
   {% for personaje in IlustresModel %}
+  {% empty %}
+    <div class="col-12 text-center py-5">
+      <i class="fa-solid fa-person fa-3x text-muted mb-3"></i>
+      <p class="text-muted">Aún no hay personajes ilustres. ¡Sé el primero en agregar uno!</p>
+    </div>
     <div class="col mb-4">
       <div class="card h-100">
         <img class="card-img-top"
