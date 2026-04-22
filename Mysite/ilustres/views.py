@@ -1,7 +1,6 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
-from django.core.cache import cache
 from django.db import transaction
 from django.core.paginator import Paginator
 from .models import IlustresModel
@@ -31,7 +30,6 @@ def agregar(request):
             with transaction.atomic():
                 profile.tokens -= 1
                 profile.save()
-                cache.delete(f'user_tokens_{request.user.id}')
                 personaje = form.save(commit=False)
                 personaje.usuario = request.user
                 personaje.save()
