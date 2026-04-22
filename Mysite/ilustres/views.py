@@ -2,6 +2,7 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from django.db import transaction
+from django.core.paginator import Paginator
 from .models import IlustresModel
 from .forms import IlustresForm
 from rest_framework import viewsets, permissions
@@ -10,7 +11,10 @@ from payments.models import UserProfile
 
 
 def index(request):
-    ilustresModel = IlustresModel.objects.all()
+    todos = IlustresModel.objects.all()
+    paginator = Paginator(todos, 9)
+    page = request.GET.get('page', 1)
+    ilustresModel = paginator.get_page(page)
     return render(request, "ilustres/famosos.html", {"IlustresModel": ilustresModel})
 
 
