@@ -2,6 +2,7 @@ import stripe
 from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
+from django.core.cache import cache
 from django.http import HttpResponse
 from django.shortcuts import render, redirect
 from django.views.decorators.csrf import csrf_exempt
@@ -85,6 +86,7 @@ def stripe_webhook(request):
                 profile = UserProfile.objects.get(user_id=int(user_id))
                 profile.tokens += int(token_amount)
                 profile.save()
+                cache.delete(f'user_tokens_{user_id}')
                 TokenTransaction.objects.get_or_create(
                     stripe_session_id=session.id,
                     defaults={

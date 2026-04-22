@@ -98,7 +98,7 @@
 {% if user.is_authenticated %}
   <a href="{% url 'ilustres:agregar' %}" class="btn btn-success mb-3">+ Agregar personaje</a>
 {% else %}
-  <a href="https://www.hefestosoft.dev/accounts/login/" class="btn btn-success mb-3">+ Agregar personaje</a>
+  <a href="{% url 'account_login' %}" class="btn btn-success mb-3">+ Agregar personaje</a>
 {% endif %}
 <a href="{% url 'payments:select_package' %}" class="btn btn-warning mb-3">+ Comprar Tokens</a>
 <div class="row row-cols-1 row-cols-md-3">
