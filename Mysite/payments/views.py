@@ -83,9 +83,7 @@ def stripe_webhook(request):
         if user_id and token_amount:
             try:
                 profile = UserProfile.objects.get(user_id=int(user_id))
-                profile.tokens += int(token_amount)
-                profile.save()
-                TokenTransaction.objects.get_or_create(
+                _, created = TokenTransaction.objects.get_or_create(
                     stripe_session_id=session.id,
                     defaults={
                         'user_id': int(user_id),
@@ -93,6 +91,9 @@ def stripe_webhook(request):
                         'amount_cents': session.amount_total or 0,
                     }
                 )
+                if created:
+                    profile.tokens += int(token_amount)
+                    profile.save()
             except UserProfile.DoesNotExist:
                 pass
     return HttpResponse(status=200)
