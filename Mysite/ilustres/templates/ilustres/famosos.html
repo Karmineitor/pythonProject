@@ -125,28 +125,28 @@
   {% endfor %}
 </div>
 
-{% if ilustresModel.has_other_pages %}
+{% if IlustresModel.has_other_pages %}
 <nav class="mt-4">
   <ul class="pagination justify-content-center">
-    {% if ilustresModel.has_previous %}
+    {% if IlustresModel.has_previous %}
       <li class="page-item">
-        <a class="page-link" href="?page={{ ilustresModel.previous_page_number }}">&laquo; Anterior</a>
+        <a class="page-link" href="?page={{ IlustresModel.previous_page_number }}">&laquo; Anterior</a>
       </li>
     {% else %}
       <li class="page-item disabled"><span class="page-link">&laquo; Anterior</span></li>
     {% endif %}
 
-    {% for num in ilustresModel.paginator.page_range %}
-      {% if ilustresModel.number == num %}
+    {% for num in IlustresModel.paginator.page_range %}
+      {% if IlustresModel.number == num %}
         <li class="page-item active"><span class="page-link">{{ num }}</span></li>
       {% else %}
         <li class="page-item"><a class="page-link" href="?page={{ num }}">{{ num }}</a></li>
       {% endif %}
     {% endfor %}
 
-    {% if ilustresModel.has_next %}
+    {% if IlustresModel.has_next %}
       <li class="page-item">
-        <a class="page-link" href="?page={{ ilustresModel.next_page_number }}">Siguiente &raquo;</a>
+        <a class="page-link" href="?page={{ IlustresModel.next_page_number }}">Siguiente &raquo;</a>
       </li>
     {% else %}
       <li class="page-item disabled"><span class="page-link">Siguiente &raquo;</span></li>
@@ -154,5 +154,6 @@
   </ul>
 </nav>
 {% endif %}
+
 
 {% endblock content %}
