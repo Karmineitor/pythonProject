@@ -28,13 +28,16 @@
         color: #F97316;
       }
       @keyframes flicker {
-        0%   { transform: translateX(0); }
-        50%  { transform: translateX(6px); }
-        100% { transform: translateX(0); }
+        0%   { transform: rotate(-8deg) scaleY(1);   }
+        25%  { transform: rotate(6deg)  scaleY(1.07); }
+        50%  { transform: rotate(-5deg) scaleY(0.95); }
+        75%  { transform: rotate(8deg)  scaleY(1.05); }
+        100% { transform: rotate(-8deg) scaleY(1);   }
       }
       .logo-flame {
         display: inline-block;
-        animation: flicker 1.2s ease-in-out infinite;
+        transform-origin: bottom center;
+        animation: flicker 0.9s ease-in-out infinite;
       }
       .logo-hefestosoft:hover {
         color: #F97316;
