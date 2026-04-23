@@ -1,0 +1,52 @@
+<svg width="480" height="120" viewBox="0 0 680 120" role="img" xmlns="http://www.w3.org/2000/svg">
+  <title>HefestoSoft logo</title>
+  <desc>Logo con ícono circular de llamas HS y nombre HefestoSoft</desc>
+
+  <!-- Fondo blanco para exportación -->
+  <rect width="680" height="120" fill="white"/>
+
+  <!-- ── ICONO: círculo fino ── -->
+  <circle cx="60" cy="60" r="46" fill="none" stroke="#F97316" stroke-width="1.6"/>
+
+  <!-- Llama izquierda (H) - relleno -->
+  <path d="M34 82 C34 82 30 70 36 60 C38 55 36 48 40 44 C40 44 39 54 44 57 C44 57 42 48 48 42 C48 42 47 54 52 57 C55 60 54 68 50 74 C53 70 54 64 52 60 C56 65 56 75 50 82 Z"
+        fill="#F97316" opacity="0.15" stroke="none"/>
+  <!-- Llama izquierda (H) - contorno -->
+  <path d="M34 82 C34 82 30 70 36 60 C38 55 36 48 40 44 C40 44 39 54 44 57 C44 57 42 48 48 42 C48 42 47 54 52 57 C55 60 54 68 50 74 C53 70 54 64 52 60 C56 65 56 75 50 82 Z"
+        fill="none" stroke="#F97316" stroke-width="1.2" stroke-linejoin="round"/>
+
+  <!-- Llama derecha (S) - relleno -->
+  <path d="M68 82 C68 82 64 70 70 60 C72 55 70 48 74 44 C74 44 73 54 78 57 C78 57 76 48 82 42 C82 42 81 54 86 57 C89 60 88 68 84 74 C87 70 88 64 86 60 C90 65 90 75 84 82 Z"
+        fill="#F97316" opacity="0.15" stroke="none"/>
+  <!-- Llama derecha (S) - contorno -->
+  <path d="M68 82 C68 82 64 70 70 60 C72 55 70 48 74 44 C74 44 73 54 78 57 C78 57 76 48 82 42 C82 42 81 54 86 57 C89 60 88 68 84 74 C87 70 88 64 86 60 C90 65 90 75 84 82 Z"
+        fill="none" stroke="#F97316" stroke-width="1.2" stroke-linejoin="round"/>
+
+  <!-- Letras HS -->
+  <text x="60" y="78"
+        text-anchor="middle"
+        font-family="'Arial Narrow', Arial, sans-serif"
+        font-weight="700"
+        font-size="34"
+        fill="#F97316"
+        letter-spacing="2">HS</text>
+
+  <!-- Separador vertical -->
+  <line x1="122" y1="28" x2="122" y2="92" stroke="#F97316" stroke-width="1" opacity="0.4"/>
+
+  <!-- Nombre HEFESTO -->
+  <text x="142" y="55"
+        font-family="'Arial Narrow', Arial, sans-serif"
+        font-weight="700"
+        font-size="30"
+        fill="#F97316"
+        letter-spacing="3">HEFESTO</text>
+
+  <!-- Nombre SOFT -->
+  <text x="145" y="82"
+        font-family="'Arial Narrow', Arial, sans-serif"
+        font-weight="500"
+        font-size="18"
+        fill="#94A3B8"
+        letter-spacing="9">SOFT</text>
+</svg>
