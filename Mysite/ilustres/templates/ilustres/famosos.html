@@ -1,8 +1,7 @@
 {% extends "base_ilustres.html" %}
 {% load static %}
-{% block title %}
-  Personajes Ilustres
-{% endblock title %}
+{% block title %}Personajes Ilustres{% endblock title %}
+{% block meta_description %}Descubre personajes ilustres de la historia: biografías, imágenes y descripciones de personas notables del mundo.{% endblock %}
 {% block content %}
 <style>
   body {
@@ -93,7 +92,7 @@
 </div>
 
 <hr class="my-5">
-<h3>Personajes Ilustres</h3>
+<h1>Personajes Ilustres</h1>
 <p>Este mundo ha sido recorrido por personas notables, aquí algunas de ellas:</p>
 {% if user.is_authenticated %}
   <a href="{% url 'ilustres:agregar' %}" class="btn btn-success mb-3">+ Agregar personaje</a>

@@ -16,11 +16,13 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path, include
+from django.views.generic import TemplateView
 from rest_framework.documentation import include_docs_urls
 from home.views import github_webhook
 
 urlpatterns = [
     path("webhook/", github_webhook, name="github_webhook"),
+    path("robots.txt", TemplateView.as_view(template_name="robots.txt", content_type="text/plain")),
     path("", include("home.urls")),
     path("home/", include("home.urls")),
     path("ilustres/obras/", include("polls.urls")),
