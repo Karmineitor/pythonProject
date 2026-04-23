@@ -1,6 +1,6 @@
 {% extends "base_ilustres.html" %}
 {% load static %}
-{% block title %}Personajes Ilustres{% endblock title %}
+{% block title %}Personajes Ilustres{% if IlustresModel.number > 1 %} — Página {{ IlustresModel.number }}{% endif %}{% endblock title %}
 {% block meta_description %}Descubre personajes ilustres de la historia: biografías, imágenes y descripciones de personas notables del mundo.{% endblock %}
 {% block content %}
 <style>
