@@ -2,13 +2,27 @@
 {% block title %}Inicio{% endblock %}
 {% block meta_description %}Hefestosoft — Desarrollamos tu presencia digital: sitios web, aplicaciones a medida y mantenimiento profesional.{% endblock %}
 
+{% block extra_head %}
+<style>
+  @keyframes slideInLeft {
+    from { opacity: 0; transform: translateX(-40px); }
+    to   { opacity: 1; transform: translateX(0); }
+  }
+  .animate-slide {
+    display: inline-block;
+    animation: slideInLeft 0.7s ease-out both;
+    animation-delay: 0.2s;
+  }
+</style>
+{% endblock %}
+
 {% block content %}
 
 <!-- Hero -->
 <section class="py-5" style="background: linear-gradient(135deg, #fff7ed 0%, #ffffff 60%);">
   <div class="container py-5 text-center">
     <h1 class="display-4 fw-bold mb-3" style="color: #1e293b;">
-      Creamos tu <span style="color: #F97316;">presencia digital</span>
+      Creamos tu <span style="color: #F97316;" class="animate-slide">presencia digital</span>
     </h1>
     <p class="lead text-secondary mb-4" style="max-width: 560px; margin: 0 auto;">
       Desarrollo de sitios web, aplicaciones y mantenimiento a medida para que tu negocio crezca en línea.
