@@ -18,6 +18,15 @@
     from { opacity: 0; transform: translateX(-40px); }
     to   { opacity: 1; transform: translateX(0); }
   }
+  @keyframes grow {
+    0%   { font-size: 100%; }
+    50%  { font-size: 115%; }
+    100% { font-size: 130%; }
+  }
+  .animate-grow {
+    display: inline-block;
+    animation: grow 1.5s ease-in-out infinite alternate;
+  }
   .animate-slide {
     display: inline-block;
     animation: slideInLeft 0.9s ease-out both;
@@ -35,7 +44,7 @@
       Creamos tu <span style="color: #F97316;" class="animate-slide">presencia digital</span>
     </h1>
     <p class="lead text-secondary mb-4" style="max-width: 560px; margin: 0 auto;">
-      Sitios web de alto rendimiento y mantenimiento a medida para que tu negocio crezca en línea.
+      Sitios web de alto rendimiento y mantenimiento a medida para que tu negocio <span class="animate-grow">crezca</span> en línea.
     </p>
     <a href="https://wa.me/525570666812?text=Hola,%20me%20interesa%20un%20servicio%20de%20desarrollo%20web"
        class="btn btn-lg px-5 py-3 fw-semibold text-white"
