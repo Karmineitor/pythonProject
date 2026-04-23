@@ -27,6 +27,15 @@
       .logo-hefestosoft span {
         color: #F97316;
       }
+      @keyframes flicker {
+        0%   { transform: translateX(0); }
+        50%  { transform: translateX(6px); }
+        100% { transform: translateX(0); }
+      }
+      .logo-flame {
+        display: inline-block;
+        animation: flicker 1.2s ease-in-out infinite;
+      }
       .logo-hefestosoft:hover {
         color: #F97316;
         text-decoration: none;
@@ -59,7 +68,7 @@
     <nav class="navbar navbar-expand-lg navbar-light border-bottom sticky-top" style="background: rgba(255,255,255,0.82); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);">
       <div class="container">
         <a class="navbar-brand logo-hefestosoft" href="/">
-          <span>&#x1F525;</span> Hefesto<span>soft</span>
+          <span class="logo-flame">&#x1F525;</span> Hefesto<span>soft</span>
         </a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
           <span class="navbar-toggler-icon"></span>
