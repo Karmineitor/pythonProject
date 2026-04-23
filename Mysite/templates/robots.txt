@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /payments/
+Disallow: /accounts/
+Disallow: /admin/
 
 Sitemap: https://www.hefestosoft.dev/sitemap.xml
