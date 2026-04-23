@@ -48,6 +48,7 @@ INSTALLED_APPS = [
     "rest_framework",
     "coreapi",
     'django.contrib.sites',
+    'django.contrib.sitemaps',
     'allauth',
     'allauth.account',
     'allauth.socialaccount',
