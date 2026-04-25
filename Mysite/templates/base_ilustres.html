@@ -40,7 +40,7 @@
                 </button>
               </a>
             {% else %}
-              <a class="nav-link" href="{% url 'account_login' %}">
+              <a class="nav-link" href="{% url 'account_login' %}?next={{ request.path }}">
                 <button type="button" class="btn btn-light border btn-sm">
                   <i class="fa-regular fa-circle-user fa-xl"></i> Iniciar sesión
                 </button>
