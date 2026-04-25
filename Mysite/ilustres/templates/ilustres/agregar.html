@@ -5,11 +5,20 @@
   <div class="row justify-content-center mt-4">
     <div class="col-md-6">
       <h3>{% if editando %}Editar{% else %}Agregar{% endif %} Personaje Ilustre</h3>
-      <form method="POST">
+      <form method="POST" enctype="multipart/form-data">
         {% csrf_token %}
         <div class="mb-3">
-          <label class="form-label">URL de imagen</label>
-          <input type="text" name="src_image" class="form-control" required maxlength="1024" value="{{ form.src_image.value|default:'' }}">
+          <label class="form-label">Imagen</label>
+          <div class="btn-group w-100 mb-2" role="group">
+            <button type="button" class="btn btn-outline-secondary btn-sm active" id="btn-url" onclick="toggleImagen('url')">Pegar URL</button>
+            <button type="button" class="btn btn-outline-secondary btn-sm" id="btn-file" onclick="toggleImagen('file')">Subir foto</button>
+          </div>
+          <div id="input-url">
+            <input type="text" name="src_image" id="src_image" class="form-control" maxlength="1024" value="{{ form.src_image.value|default:'' }}" placeholder="https://...">
+          </div>
+          <div id="input-file" style="display:none;">
+            <input type="file" name="image_file" id="image_file" class="form-control" accept="image/*">
+          </div>
           {% if form.src_image.errors %}<div class="text-danger small">{{ form.src_image.errors }}</div>{% endif %}
         </div>
         <div class="mb-3">
@@ -25,6 +34,26 @@
         <button type="submit" class="btn btn-success">Guardar</button>
         <a href="{% url 'ilustres:index' %}" class="btn btn-secondary">Cancelar</a>
       </form>
+      <script>
+        function toggleImagen(tipo) {
+          const urlDiv = document.getElementById('input-url');
+          const fileDiv = document.getElementById('input-file');
+          const urlInput = document.getElementById('src_image');
+          const fileInput = document.getElementById('image_file');
+          const btnUrl = document.getElementById('btn-url');
+          const btnFile = document.getElementById('btn-file');
+          if (tipo === 'url') {
+            urlDiv.style.display = ''; fileDiv.style.display = 'none';
+            urlInput.required = true; fileInput.required = false;
+            btnUrl.classList.add('active'); btnFile.classList.remove('active');
+          } else {
+            urlDiv.style.display = 'none'; fileDiv.style.display = '';
+            urlInput.required = false; fileInput.required = true;
+            btnFile.classList.add('active'); btnUrl.classList.remove('active');
+          }
+        }
+        document.getElementById('src_image').required = true;
+      </script>
     </div>
   </div>
 {% endblock content %}

@@ -1,8 +1,11 @@
+import os
+import uuid
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from django.db import transaction
 from django.core.paginator import Paginator
+from django.conf import settings
 from .models import IlustresModel
 from .forms import IlustresForm
 from rest_framework import viewsets, permissions
@@ -26,6 +29,19 @@ def agregar(request):
         return redirect('payments:select_package')
     if request.method == 'POST':
         form = IlustresForm(request.POST)
+        image_file = request.FILES.get('image_file')
+        if image_file:
+            ext = os.path.splitext(image_file.name)[1].lower()
+            filename = f"{uuid.uuid4().hex}{ext}"
+            media_dir = os.path.join(settings.MEDIA_ROOT, 'ilustres')
+            os.makedirs(media_dir, exist_ok=True)
+            filepath = os.path.join(media_dir, filename)
+            with open(filepath, 'wb+') as f:
+                for chunk in image_file.chunks():
+                    f.write(chunk)
+            form.data = form.data.copy()
+            form.data['src_image'] = f"{settings.MEDIA_URL}ilustres/{filename}"
+            form = IlustresForm(form.data)
         if form.is_valid():
             with transaction.atomic():
                 profile.tokens -= 1
