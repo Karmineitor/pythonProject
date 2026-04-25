@@ -14,7 +14,7 @@ from payments.models import UserProfile
 
 
 def index(request):
-    todos = IlustresModel.objects.all()
+    todos = IlustresModel.objects.all().order_by('-id')
     paginator = Paginator(todos, 9)
     page = request.GET.get('page', 1)
     ilustresModel = paginator.get_page(page)
