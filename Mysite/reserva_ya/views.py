@@ -12,7 +12,16 @@ from .google_places import search_places, get_place_details
 
 
 def index(request):
-    return render(request, 'reserva_ya/index.html')
+    negocios_recientes = []
+    if request.user.is_authenticated:
+        ids_vistos = []
+        for r in Reservacion.objects.filter(usuario=request.user).order_by('-created_at').select_related('negocio'):
+            if r.negocio_id not in ids_vistos:
+                ids_vistos.append(r.negocio_id)
+                negocios_recientes.append(r.negocio)
+            if len(negocios_recientes) == 2:
+                break
+    return render(request, 'reserva_ya/index.html', {'negocios_recientes': negocios_recientes})
 
 
 @login_required
@@ -58,6 +67,7 @@ def alta_negocio(request):
 
             servicios_nombres = request.POST.getlist('servicio_nombre[]')
             servicios_duraciones = request.POST.getlist('servicio_duracion[]')
+            servicios_precios = request.POST.getlist('servicio_precio[]')
             empleados_nombres = request.POST.getlist('empleado_nombre[]')
 
             with transaction.atomic():
@@ -70,11 +80,12 @@ def alta_negocio(request):
                     telefono=request.POST.get('telefono', ''),
                     horario=horario,
                 )
-                for n, d in zip(servicios_nombres, servicios_duraciones):
+                for n, d, p in zip(servicios_nombres, servicios_duraciones, servicios_precios or ['']*len(servicios_nombres)):
                     n = n.strip()
                     if n and d:
                         try:
-                            Servicio.objects.create(negocio=negocio, nombre=n, duracion_minutos=int(d))
+                            precio = float(p) if p else None
+                            Servicio.objects.create(negocio=negocio, nombre=n, duracion_minutos=int(d), precio=precio)
                         except (ValueError, TypeError):
                             pass
                 for nombre_emp in empleados_nombres:
@@ -258,6 +269,7 @@ def editar_negocio(request, slug):
             servicios_ids = request.POST.getlist('servicio_id[]')
             servicios_nombres = request.POST.getlist('servicio_nombre[]')
             servicios_duraciones = request.POST.getlist('servicio_duracion[]')
+            servicios_precios = request.POST.getlist('servicio_precio[]')
             empleados_ids = request.POST.getlist('empleado_id[]')
             empleados_nombres = request.POST.getlist('empleado_nombre[]')
 
@@ -265,19 +277,21 @@ def editar_negocio(request, slug):
                 negocio.save()
 
                 ids_conservados = []
-                for sid, n, d in zip(servicios_ids, servicios_nombres, servicios_duraciones):
+                precios_iter = servicios_precios if servicios_precios else [''] * len(servicios_nombres)
+                for sid, n, d, p in zip(servicios_ids, servicios_nombres, servicios_duraciones, precios_iter):
                     n = n.strip()
                     if not n or not d:
                         continue
                     try:
                         dur = int(d)
+                        precio = float(p) if p else None
                     except (ValueError, TypeError):
                         continue
                     if sid:
-                        Servicio.objects.filter(pk=sid, negocio=negocio).update(nombre=n, duracion_minutos=dur)
+                        Servicio.objects.filter(pk=sid, negocio=negocio).update(nombre=n, duracion_minutos=dur, precio=precio)
                         ids_conservados.append(int(sid))
                     else:
-                        s = Servicio.objects.create(negocio=negocio, nombre=n, duracion_minutos=dur)
+                        s = Servicio.objects.create(negocio=negocio, nombre=n, duracion_minutos=dur, precio=precio)
                         ids_conservados.append(s.pk)
                 negocio.servicios.exclude(pk__in=ids_conservados).delete()
 
@@ -297,7 +311,7 @@ def editar_negocio(request, slug):
             messages.success(request, 'Negocio actualizado correctamente.')
             return redirect('reserva_ya:detalle_negocio', slug=negocio.slug)
 
-    servicios = list(negocio.servicios.values('pk', 'nombre', 'duracion_minutos'))
+    servicios = list(negocio.servicios.values('pk', 'nombre', 'duracion_minutos', 'precio'))
     empleados = list(negocio.empleados.filter(activo=True).values('pk', 'nombre'))
     return render(request, 'reserva_ya/editar_negocio.html', {
         'negocio': negocio,

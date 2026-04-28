@@ -27,6 +27,24 @@
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
       <div class="modal-body">
+        {% if negocios_recientes %}
+        <p class="text-muted small mb-1">Visitados recientemente</p>
+        <div class="mb-3">
+          {% for n in negocios_recientes %}
+          <div class="d-flex align-items-center justify-content-between border rounded p-2 mb-2">
+            <div class="d-flex align-items-center gap-2">
+              <i class="fa-solid fa-clock-rotate-left text-muted"></i>
+              <div>
+                <div class="fw-semibold" style="font-size:0.9rem;">{{ n.nombre }}</div>
+                {% if n.direccion %}<div class="text-muted" style="font-size:0.78rem;">{{ n.direccion }}</div>{% endif %}
+              </div>
+            </div>
+            <a href="{% url 'reserva_ya:detalle_negocio' n.slug %}" class="btn btn-sm btn-primary ms-2">Reservar</a>
+          </div>
+          {% endfor %}
+        </div>
+        <hr class="my-2">
+        {% endif %}
         <div class="input-group mb-3">
           <input type="text" id="buscarInput" class="form-control" placeholder="Ej: Peluquería, Dentista, Spa...">
           <button class="btn btn-primary" onclick="buscarNegocio()">

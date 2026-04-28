@@ -21,6 +21,7 @@ class Servicio(models.Model):
     negocio = models.ForeignKey(Negocio, on_delete=models.CASCADE, related_name='servicios')
     nombre = models.CharField(max_length=256)
     duracion_minutos = models.PositiveIntegerField()
+    precio = models.DecimalField(max_digits=8, decimal_places=2, null=True, blank=True)
 
     def __str__(self):
         return f"{self.nombre} ({self.duracion_minutos} min)"

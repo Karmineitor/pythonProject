@@ -121,8 +121,10 @@
     div.innerHTML = `
       <input type="hidden" name="servicio_id[]" value="${s ? s.pk : ''}">
       <input type="text" name="servicio_nombre[]" class="form-control" placeholder="Nombre del servicio" value="${s ? s.nombre : ''}" required>
-      <input type="number" name="servicio_duracion[]" class="form-control" style="max-width:120px" placeholder="Min" min="5" value="${s ? s.duracion_minutos : ''}" required>
+      <input type="number" name="servicio_duracion[]" class="form-control" style="max-width:100px" placeholder="Min" min="5" value="${s ? s.duracion_minutos : ''}" required>
       <span class="input-group-text">min</span>
+      <input type="number" name="servicio_precio[]" class="form-control" style="max-width:110px" placeholder="Precio" min="0" step="0.01" value="${s && s.precio ? s.precio : ''}">
+      <span class="input-group-text">$</span>
       <button type="button" class="btn btn-outline-danger" onclick="this.parentElement.remove()">
         <i class="fa-solid fa-xmark"></i>
       </button>`;
