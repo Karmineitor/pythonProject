@@ -30,39 +30,29 @@
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarRY" aria-controls="navbarRY" aria-expanded="false" aria-label="Toggle navigation">
         <span class="navbar-toggler-icon"></span>
       </button>
-      <ul class="navbar-nav mx-auto">
-        {% if user.is_authenticated %}
-          <li class="nav-item dropdown">
-            <button type="button" class="btn btn-outline-primary btn-sm dropdown-toggle" style="margin-top:6px;" data-bs-toggle="dropdown" aria-expanded="false">
-              <i class="fa-solid fa-circle-user fa-xl"></i> {{ user.email }}
-            </button>
-            <ul class="dropdown-menu dropdown-menu-end">
-              <li>
-                <a class="dropdown-item" href="{% url 'account_logout' %}?next={{ request.path }}">
-                  <i class="fa-solid fa-right-from-bracket me-1"></i> Log out
-                </a>
-              </li>
-            </ul>
-          </li>
-        {% else %}
-          <li class="nav-item">
-            <a class="nav-link" href="{% url 'account_login' %}?next={{ request.path }}">
-              <button type="button" class="btn btn-light border btn-sm">
-                <i class="fa-regular fa-circle-user fa-xl"></i> Iniciar sesión
-              </button>
-            </a>
-          </li>
-        {% endif %}
-      </ul>
       <div class="collapse navbar-collapse" id="navbarRY">
-        <ul class="navbar-nav ms-auto">
-          <li class="nav-item">
-            <a class="nav-link" href="{% url 'reserva_ya:index' %}">Inicio</a>
-          </li>
+        <ul class="navbar-nav ms-auto" style="padding-right:15px;">
           {% if user.is_authenticated %}
-          <li class="nav-item">
-            <a class="nav-link" href="{% url 'reserva_ya:alta_negocio' %}">Registrar negocio</a>
-          </li>
+            <li class="nav-item dropdown">
+              <button type="button" class="btn btn-outline-primary btn-sm dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+                <i class="fa-solid fa-circle-user fa-xl"></i> {{ user.email }}
+              </button>
+              <ul class="dropdown-menu dropdown-menu-end">
+                <li>
+                  <a class="dropdown-item" href="{% url 'account_logout' %}?next={{ request.path }}">
+                    <i class="fa-solid fa-right-from-bracket me-1"></i> Log out
+                  </a>
+                </li>
+              </ul>
+            </li>
+          {% else %}
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'account_login' %}?next={{ request.path }}">
+                <button type="button" class="btn btn-light border btn-sm">
+                  <i class="fa-regular fa-circle-user fa-xl"></i> Iniciar sesión
+                </button>
+              </a>
+            </li>
           {% endif %}
         </ul>
       </div>
