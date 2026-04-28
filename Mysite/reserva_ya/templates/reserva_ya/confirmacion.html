@@ -1,0 +1,44 @@
+{% extends "base_reservaya.html" %}
+{% block title %}Reservación confirmada{% endblock %}
+{% block content %}
+<div class="row justify-content-center mt-5">
+  <div class="col-md-6 text-center">
+    <div class="mb-4">
+      <i class="fa-solid fa-calendar-check fa-4x text-success"></i>
+    </div>
+    <h2 class="mb-1">¡Reservación confirmada!</h2>
+    <p class="text-muted mb-4">Tu cita ha sido registrada exitosamente.</p>
+
+    <div class="card text-start mb-4">
+      <div class="card-body">
+        <dl class="row mb-0">
+          <dt class="col-sm-4">Negocio</dt>
+          <dd class="col-sm-8">{{ negocio.nombre }}</dd>
+          <dt class="col-sm-4">Servicio</dt>
+          <dd class="col-sm-8">{{ reservacion.servicio.nombre }}</dd>
+          {% if reservacion.empleado %}
+          <dt class="col-sm-4">Empleado</dt>
+          <dd class="col-sm-8">{{ reservacion.empleado.nombre }}</dd>
+          {% endif %}
+          <dt class="col-sm-4">Fecha</dt>
+          <dd class="col-sm-8">{{ reservacion.fecha }}</dd>
+          <dt class="col-sm-4">Hora</dt>
+          <dd class="col-sm-8">{{ reservacion.hora_inicio }}</dd>
+          {% if reservacion.nombre_cliente %}
+          <dt class="col-sm-4">Nombre</dt>
+          <dd class="col-sm-8">{{ reservacion.nombre_cliente }}</dd>
+          {% endif %}
+          {% if reservacion.celular %}
+          <dt class="col-sm-4">Celular</dt>
+          <dd class="col-sm-8">{{ reservacion.celular }}</dd>
+          {% endif %}
+        </dl>
+      </div>
+    </div>
+
+    <a href="{% url 'reserva_ya:index' %}" class="btn btn-outline-primary">
+      <i class="fa-solid fa-house me-1"></i> Volver al inicio
+    </a>
+  </div>
+</div>
+{% endblock %}

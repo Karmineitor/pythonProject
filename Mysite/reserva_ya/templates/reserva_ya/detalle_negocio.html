@@ -1,0 +1,239 @@
+{% extends "base_reservaya.html" %}
+{% block title %}{{ negocio.nombre }}{% endblock %}
+{% block extra_head %}
+<style>
+  .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+  .cal-header { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-bottom: 4px; }
+  .cal-day-name { text-align: center; font-size: 0.75rem; font-weight: 600; color: #64748b; padding: 4px 0; }
+  .cal-day {
+    text-align: center; padding: 6px 2px; border-radius: 6px;
+    font-size: 0.85rem; cursor: default; color: #94a3b8;
+  }
+  .cal-day.disponible { background: #f1f5f9; color: #1e293b; cursor: pointer; }
+  .cal-day.disponible:hover { background: #FFF7ED; color: #F97316; }
+  .cal-day.seleccionado { background: #F97316 !important; color: #fff !important; font-weight: 700; }
+</style>
+{% endblock %}
+{% block content %}
+<div class="row mt-4">
+  <div class="col-12 mb-3">
+    <h2>{{ negocio.nombre }}</h2>
+    {% if negocio.direccion %}<p class="text-muted mb-1"><i class="fa-solid fa-location-dot me-1"></i>{{ negocio.direccion }}</p>{% endif %}
+    {% if negocio.telefono %}<p class="text-muted mb-0"><i class="fa-solid fa-phone me-1"></i>{{ negocio.telefono }}</p>{% endif %}
+    {% if user == negocio.usuario %}
+      <a href="{% url 'reserva_ya:editar_negocio' negocio.slug %}" class="btn btn-outline-secondary btn-sm mt-2">
+        <i class="fa-solid fa-pen-to-square me-1"></i> Editar negocio
+      </a>
+    {% endif %}
+  </div>
+
+  <!-- Paso 1: Elegir fecha -->
+  <div class="col-md-4">
+    <div class="card mb-3">
+      <div class="card-header fw-semibold">1. Elige una fecha</div>
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <button type="button" class="btn btn-sm btn-outline-secondary" onclick="cambiarMes(-1)">&#8249;</button>
+          <span id="mesLabel" class="fw-semibold"></span>
+          <button type="button" class="btn btn-sm btn-outline-secondary" onclick="cambiarMes(1)">&#8250;</button>
+        </div>
+        <div class="cal-header">
+          <div class="cal-day-name">Lu</div><div class="cal-day-name">Ma</div>
+          <div class="cal-day-name">Mi</div><div class="cal-day-name">Ju</div>
+          <div class="cal-day-name">Vi</div><div class="cal-day-name">Sá</div>
+          <div class="cal-day-name">Do</div>
+        </div>
+        <div class="cal-grid" id="calGrid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Paso 2: Elegir servicio -->
+  <div class="col-md-4">
+    <div class="card mb-3">
+      <div class="card-header fw-semibold">2. Elige un servicio</div>
+      <div class="card-body">
+        {% for s in servicios %}
+          <div class="form-check mb-2">
+            <input class="form-check-input" type="radio" name="servicio" id="srv{{ s.pk }}" value="{{ s.pk }}" onchange="onServicioChange()">
+            <label class="form-check-label" for="srv{{ s.pk }}">{{ s.nombre }} <span class="text-muted">({{ s.duracion_minutos }} min)</span></label>
+          </div>
+        {% empty %}
+          <p class="text-muted">Este negocio no tiene servicios registrados.</p>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+  <!-- Paso 3: Elegir horario -->
+  <div class="col-md-4">
+    <div class="card mb-3">
+      <div class="card-header fw-semibold">3. Elige un horario</div>
+      <div class="card-body">
+        <div id="horariosDisponibles"></div>
+        <p class="text-muted small mb-0" id="mensajeHorario">Elige una fecha y un servicio.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Formulario de confirmación -->
+<div id="seccionConfirmacion" style="display:none;" class="row mt-2">
+  <div class="col-md-6">
+    <div class="card border-primary">
+      <div class="card-header fw-semibold text-primary">4. Confirmar reservación</div>
+      <div class="card-body">
+        <form method="POST" action="{% url 'reserva_ya:crear_reservacion' negocio.slug %}">
+          {% csrf_token %}
+          <input type="hidden" name="servicio_id" id="hidServicio">
+          <input type="hidden" name="fecha" id="hidFecha">
+          <input type="hidden" name="hora_inicio" id="hidHora">
+
+          <p class="mb-1"><strong>Negocio:</strong> {{ negocio.nombre }}</p>
+          <p class="mb-1"><strong>Servicio:</strong> <span id="resServicio"></span></p>
+          <p class="mb-1"><strong>Fecha:</strong> <span id="resFecha"></span></p>
+          <p class="mb-3"><strong>Hora:</strong> <span id="resHora"></span></p>
+
+          {% if empleados %}
+          <div class="mb-3">
+            <label class="form-label">Empleado (opcional)</label>
+            <select name="empleado_id" class="form-select">
+              <option value="">Cualquier disponible</option>
+              {% for e in empleados %}
+                <option value="{{ e.pk }}">{{ e.nombre }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          {% endif %}
+
+          <div class="mb-3">
+            <label class="form-label">Tu nombre</label>
+            <input type="text" name="nombre_cliente" class="form-control" value="{% if user.is_authenticated %}{{ user.get_full_name|default:user.email }}{% endif %}">
+          </div>
+
+          {% if not user.is_authenticated %}
+          <div class="mb-3">
+            <label class="form-label">Celular <span class="text-danger">*</span></label>
+            <input type="tel" name="celular" class="form-control" required placeholder="55 1234 5678">
+          </div>
+          {% endif %}
+
+          <button type="submit" class="btn btn-primary w-100">
+            <i class="fa-solid fa-calendar-check me-1"></i> Confirmar reservación
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const diasHabiles = new Set({{ dias_habiles|safe }});
+  const horariosUrl = "{% url 'reserva_ya:obtener_horarios' negocio.slug %}";
+  const mesesNom = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+  const diasNom = ['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
+
+  let servicioSeleccionado = null;
+  let fechaSeleccionada = null;
+  let calAnio, calMes;
+
+  (function init() {
+    const hoy = new Date();
+    calAnio = hoy.getFullYear();
+    calMes = hoy.getMonth();
+    renderCalendario();
+  })();
+
+  function cambiarMes(delta) {
+    calMes += delta;
+    if (calMes > 11) { calMes = 0; calAnio++; }
+    if (calMes < 0)  { calMes = 11; calAnio--; }
+    renderCalendario();
+  }
+
+  function renderCalendario() {
+    document.getElementById('mesLabel').textContent = `${mesesNom[calMes]} ${calAnio}`;
+    const grid = document.getElementById('calGrid');
+    grid.innerHTML = '';
+
+    const primerDia = new Date(calAnio, calMes, 1);
+    // isoweekday: Lu=1…Do=7; getDay(): Do=0,Lu=1…Sá=6
+    const offsetLunes = (primerDia.getDay() + 6) % 7;
+    const diasEnMes = new Date(calAnio, calMes + 1, 0).getDate();
+
+    for (let i = 0; i < offsetLunes; i++) {
+      const blank = document.createElement('div');
+      blank.className = 'cal-day';
+      grid.appendChild(blank);
+    }
+
+    for (let d = 1; d <= diasEnMes; d++) {
+      const iso = `${calAnio}-${String(calMes+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+      const cell = document.createElement('div');
+      cell.textContent = d;
+      const esDisponible = diasHabiles.has(iso);
+      cell.className = 'cal-day' + (esDisponible ? ' disponible' : '') + (iso === fechaSeleccionada ? ' seleccionado' : '');
+      if (esDisponible) cell.onclick = () => seleccionarFecha(iso);
+      grid.appendChild(cell);
+    }
+  }
+
+  function seleccionarFecha(iso) {
+    fechaSeleccionada = iso;
+    renderCalendario();
+    ocultarConfirmacion();
+    if (servicioSeleccionado) cargarHorarios();
+    else {
+      document.getElementById('horariosDisponibles').innerHTML = '';
+      document.getElementById('mensajeHorario').textContent = 'Ahora elige un servicio.';
+    }
+  }
+
+  function onServicioChange() {
+    const radio = document.querySelector('input[name="servicio"]:checked');
+    servicioSeleccionado = radio ? radio.value : null;
+    ocultarConfirmacion();
+    if (fechaSeleccionada && servicioSeleccionado) cargarHorarios();
+    else {
+      document.getElementById('horariosDisponibles').innerHTML = '';
+      document.getElementById('mensajeHorario').textContent = fechaSeleccionada ? 'Cargando...' : 'Primero elige una fecha.';
+    }
+  }
+
+  function cargarHorarios() {
+    const contenedor = document.getElementById('horariosDisponibles');
+    const msg = document.getElementById('mensajeHorario');
+    contenedor.innerHTML = '';
+    msg.textContent = 'Cargando...';
+    fetch(`${horariosUrl}?fecha=${fechaSeleccionada}&servicio_id=${servicioSeleccionado}`)
+      .then(r => r.json())
+      .then(data => {
+        if (!data.horarios.length) { msg.textContent = 'Sin horarios disponibles para ese día.'; return; }
+        msg.textContent = '';
+        contenedor.innerHTML = data.horarios.map(h =>
+          `<button type="button" class="btn btn-sm btn-outline-primary me-1 mb-1" onclick="seleccionarHorario('${h}')">${h}</button>`
+        ).join('');
+      });
+  }
+
+  function seleccionarHorario(hora) {
+    const radio = document.querySelector('input[name="servicio"]:checked');
+    const label = radio ? radio.nextElementSibling.textContent : '';
+    const d = new Date(fechaSeleccionada + 'T00:00:00');
+    const fechaLabel = `${diasNom[d.getDay()]} ${d.getDate()} ${mesesNom[d.getMonth()]} ${d.getFullYear()}`;
+
+    document.getElementById('hidServicio').value = servicioSeleccionado;
+    document.getElementById('hidFecha').value = fechaSeleccionada;
+    document.getElementById('hidHora').value = hora;
+    document.getElementById('resServicio').textContent = label;
+    document.getElementById('resFecha').textContent = fechaLabel;
+    document.getElementById('resHora').textContent = hora;
+    document.getElementById('seccionConfirmacion').style.display = '';
+    document.getElementById('seccionConfirmacion').scrollIntoView({behavior:'smooth'});
+  }
+
+  function ocultarConfirmacion() {
+    document.getElementById('seccionConfirmacion').style.display = 'none';
+  }
+</script>
+{% endblock %}

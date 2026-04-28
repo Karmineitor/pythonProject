@@ -1,0 +1,217 @@
+{% extends "base_reservaya.html" %}
+{% block title %}Dar de alta negocio{% endblock %}
+{% block content %}
+<div class="row justify-content-center mt-4">
+  <div class="col-md-9">
+    <h3 class="mb-4">Registrar negocio</h3>
+
+    <!-- Paso 1: Búsqueda Google Places -->
+    <div class="card mb-4">
+      <div class="card-header fw-semibold"><i class="fa-brands fa-google me-1"></i> Buscar en Google Places</div>
+      <div class="card-body">
+        <div class="input-group">
+          <input type="text" id="googleQuery" class="form-control" placeholder="Nombre de tu negocio o dirección...">
+          <button class="btn btn-outline-primary" onclick="buscarGoogle()" type="button">Buscar</button>
+        </div>
+        <div id="googleResultados" class="mt-3"></div>
+      </div>
+    </div>
+
+    <!-- Paso 2: Formulario (se activa al seleccionar) -->
+    <form method="POST" id="formNegocio" style="display:none;">
+      {% csrf_token %}
+      <input type="hidden" name="accion" value="guardar">
+      <input type="hidden" name="google_place_id" id="googlePlaceId">
+      <input type="hidden" name="horario" id="horarioJson">
+
+      <div class="card mb-4">
+        <div class="card-header fw-semibold">Datos del negocio</div>
+        <div class="card-body">
+          <div class="mb-3">
+            <label class="form-label">Nombre</label>
+            <input type="text" name="nombre" id="negNombre" class="form-control" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Dirección</label>
+            <input type="text" name="direccion" id="negDireccion" class="form-control">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Teléfono</label>
+            <input type="text" name="telefono" id="negTelefono" class="form-control">
+          </div>
+        </div>
+      </div>
+
+      <!-- Horario -->
+      <div class="card mb-4">
+        <div class="card-header fw-semibold">Horario de atención</div>
+        <div class="card-body">
+          <div class="table-responsive">
+            <table class="table table-sm">
+              <thead><tr><th>Día</th><th>¿Abierto?</th><th>Apertura</th><th>Cierre</th></tr></thead>
+              <tbody id="tablaHorario"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Servicios -->
+      <div class="card mb-4">
+        <div class="card-header fw-semibold">Servicios</div>
+        <div class="card-body">
+          <div id="serviciosLista"></div>
+          <button type="button" class="btn btn-outline-secondary btn-sm mt-2" onclick="agregarServicio()">
+            <i class="fa-solid fa-plus"></i> Agregar servicio
+          </button>
+        </div>
+      </div>
+
+      <!-- Empleados -->
+      <div class="card mb-4">
+        <div class="card-header fw-semibold">Empleados</div>
+        <div class="card-body">
+          <div id="empleadosLista"></div>
+          <button type="button" class="btn btn-outline-secondary btn-sm mt-2" onclick="agregarEmpleado()">
+            <i class="fa-solid fa-plus"></i> Agregar empleado
+          </button>
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-success btn-lg">
+        <i class="fa-solid fa-floppy-disk me-1"></i> Guardar configuración
+      </button>
+      <a href="{% url 'reserva_ya:index' %}" class="btn btn-secondary btn-lg ms-2">Cancelar</a>
+    </form>
+  </div>
+</div>
+
+<script>
+  const altaUrl = "{% url 'reserva_ya:alta_negocio' %}";
+  const csrfToken = "{{ csrf_token }}";
+  const dias = [
+    {num: '1', nombre: 'Lunes'}, {num: '2', nombre: 'Martes'}, {num: '3', nombre: 'Miércoles'},
+    {num: '4', nombre: 'Jueves'}, {num: '5', nombre: 'Viernes'}, {num: '6', nombre: 'Sábado'},
+    {num: '7', nombre: 'Domingo'},
+  ];
+
+  function renderTablaHorario(horario) {
+    const tbody = document.getElementById('tablaHorario');
+    tbody.innerHTML = dias.map(d => {
+      const info = horario[d.num] || {};
+      const abierto = !!info.apertura;
+      return `
+        <tr>
+          <td>${d.nombre}</td>
+          <td><input type="checkbox" class="form-check-input" onchange="toggleDia(this,'${d.num}')" ${abierto ? 'checked' : ''}></td>
+          <td><input type="time" id="ap${d.num}" class="form-control form-control-sm" value="${info.apertura || '09:00'}" ${abierto ? '' : 'disabled'}></td>
+          <td><input type="time" id="ci${d.num}" class="form-control form-control-sm" value="${info.cierre || '18:00'}" ${abierto ? '' : 'disabled'}></td>
+        </tr>`;
+    }).join('');
+  }
+
+  function toggleDia(cb, num) {
+    document.getElementById('ap' + num).disabled = !cb.checked;
+    document.getElementById('ci' + num).disabled = !cb.checked;
+  }
+
+  function recogerHorario() {
+    const h = {};
+    dias.forEach(d => {
+      const cb = document.querySelector(`#tablaHorario input[type=checkbox][onchange*="'${d.num}'"]`);
+      if (cb && cb.checked) {
+        h[d.num] = {
+          apertura: document.getElementById('ap' + d.num).value,
+          cierre: document.getElementById('ci' + d.num).value,
+        };
+      }
+    });
+    return h;
+  }
+
+  function buscarGoogle() {
+    const q = document.getElementById('googleQuery').value.trim();
+    if (!q) return;
+    const contenedor = document.getElementById('googleResultados');
+    contenedor.innerHTML = '<p class="text-muted">Buscando...</p>';
+
+    fetch(altaUrl, {
+      method: 'POST',
+      headers: {'X-CSRFToken': csrfToken, 'Content-Type': 'application/x-www-form-urlencoded'},
+      body: `accion=buscar&query=${encodeURIComponent(q)}`,
+    }).then(r => {
+      if (!r.ok) { contenedor.innerHTML = `<p class="text-danger">Error del servidor: ${r.status} ${r.statusText}</p>`; return Promise.reject(); }
+      return r.json();
+    }).then(data => {
+      if (!data.resultados || !data.resultados.length) {
+        contenedor.innerHTML = '<p class="text-muted">Sin resultados de Google Places. Puedes ingresar el negocio manualmente.</p>';
+        mostrarFormulario({nombre:'', direccion:'', telefono:'', horario:{}}, '');
+        return;
+      }
+      contenedor.innerHTML = data.resultados.map(r => `
+        <div class="d-flex justify-content-between align-items-center border rounded p-2 mb-2">
+          <div>
+            <strong>${r.nombre}</strong><br>
+            <small class="text-muted">${r.direccion}</small>
+          </div>
+          <button type="button" class="btn btn-sm btn-primary" onclick="seleccionarPlace('${r.place_id}')">Seleccionar</button>
+        </div>
+      `).join('') + `<button type="button" class="btn btn-link btn-sm" onclick="mostrarFormulario({nombre:'',direccion:'',telefono:'',horario:{}},'')">Ingresar manualmente</button>`;
+    }).catch(err => {
+      if (err) contenedor.innerHTML = `<p class="text-danger">Error de conexión: ${err}</p>`;
+    });
+  }
+
+  function seleccionarPlace(placeId) {
+    fetch(altaUrl, {
+      method: 'POST',
+      headers: {'X-CSRFToken': csrfToken, 'Content-Type': 'application/x-www-form-urlencoded'},
+      body: `accion=seleccionar&place_id=${encodeURIComponent(placeId)}`,
+    }).then(r => r.json()).then(data => {
+      mostrarFormulario(data, placeId);
+    });
+  }
+
+  function mostrarFormulario(data, placeId) {
+    document.getElementById('googlePlaceId').value = placeId;
+    document.getElementById('negNombre').value = data.nombre || '';
+    document.getElementById('negDireccion').value = data.direccion || '';
+    document.getElementById('negTelefono').value = data.telefono || '';
+    renderTablaHorario(data.horario || {});
+    document.getElementById('formNegocio').style.display = '';
+    agregarServicio();
+    document.getElementById('formNegocio').scrollIntoView({behavior:'smooth'});
+  }
+
+  document.getElementById('googleQuery').addEventListener('keydown', e => { if(e.key==='Enter') buscarGoogle(); });
+
+  function agregarServicio() {
+    const lista = document.getElementById('serviciosLista');
+    const div = document.createElement('div');
+    div.className = 'input-group mb-2';
+    div.innerHTML = `
+      <input type="text" name="servicio_nombre[]" class="form-control" placeholder="Nombre del servicio" required>
+      <input type="number" name="servicio_duracion[]" class="form-control" style="max-width:120px" placeholder="Min" min="5" required>
+      <span class="input-group-text">min</span>
+      <button type="button" class="btn btn-outline-danger" onclick="this.parentElement.remove()">
+        <i class="fa-solid fa-xmark"></i>
+      </button>`;
+    lista.appendChild(div);
+  }
+
+  function agregarEmpleado() {
+    const lista = document.getElementById('empleadosLista');
+    const div = document.createElement('div');
+    div.className = 'input-group mb-2';
+    div.innerHTML = `
+      <input type="text" name="empleado_nombre[]" class="form-control" placeholder="Nombre del empleado">
+      <button type="button" class="btn btn-outline-danger" onclick="this.parentElement.remove()">
+        <i class="fa-solid fa-xmark"></i>
+      </button>`;
+    lista.appendChild(div);
+  }
+
+  document.getElementById('formNegocio').addEventListener('submit', function() {
+    document.getElementById('horarioJson').value = JSON.stringify(recogerHorario());
+  });
+</script>
+{% endblock %}

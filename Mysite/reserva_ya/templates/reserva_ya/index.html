@@ -1,0 +1,78 @@
+{% extends "base_reservaya.html" %}
+{% block title %}Reserva Ya{% endblock %}
+{% block content %}
+<div class="row justify-content-center mt-5">
+  <div class="col-md-8 text-center">
+    <h1 class="mb-2">Reserva Ya</h1>
+    <p class="text-muted mb-5">Agenda citas en tu negocio favorito o registra el tuyo.</p>
+    <div class="d-flex flex-column align-items-center gap-3">
+
+      <button class="btn btn-outline-primary btn-lg px-5 py-3 w-100" style="max-width:320px;" data-bs-toggle="modal" data-bs-target="#modalBuscar">
+        <i class="fa-solid fa-magnifying-glass me-2"></i> Buscar negocio
+      </button>
+
+      <a href="{% url 'reserva_ya:alta_negocio' %}" class="btn btn-primary btn-lg px-5 py-3 w-100" style="max-width:320px;">
+        <i class="fa-solid fa-store me-2"></i> Dar de alta negocio
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- Modal buscar -->
+<div class="modal fade" id="modalBuscar" tabindex="-1" aria-labelledby="modalBuscarLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalBuscarLabel">Buscar negocio</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div class="input-group mb-3">
+          <input type="text" id="buscarInput" class="form-control" placeholder="Ej: Peluquería, Dentista, Spa...">
+          <button class="btn btn-primary" onclick="buscarNegocio()">
+            <i class="fa-solid fa-magnifying-glass"></i> Buscar
+          </button>
+        </div>
+        <div id="buscarResultados"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const buscarUrl = "{% url 'reserva_ya:buscar_negocio' %}";
+
+  document.getElementById('buscarInput').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') buscarNegocio();
+  });
+
+  function buscarNegocio() {
+    const q = document.getElementById('buscarInput').value.trim();
+    if (!q) return;
+    const contenedor = document.getElementById('buscarResultados');
+    contenedor.innerHTML = '<p class="text-muted">Buscando...</p>';
+
+    fetch(`${buscarUrl}?q=${encodeURIComponent(q)}`)
+      .then(r => r.json())
+      .then(data => {
+        if (!data.resultados.length) {
+          contenedor.innerHTML = '<p class="text-muted">Sin resultados.</p>';
+          return;
+        }
+        contenedor.innerHTML = data.resultados.map(r => `
+          <div class="d-flex justify-content-between align-items-center border rounded p-2 mb-2">
+            <div>
+              <strong>${r.nombre}</strong>
+              ${r.en_sistema ? '<span class="badge bg-success ms-1">En sistema</span>' : ''}
+              <br><small class="text-muted">${r.direccion || ''}</small>
+            </div>
+            ${r.en_sistema
+              ? `<a href="/reserva_ya/${r.slug}/" class="btn btn-sm btn-primary">Reservar</a>`
+              : `<span class="btn btn-sm btn-outline-secondary disabled">No registrado</span>`
+            }
+          </div>
+        `).join('');
+      });
+  }
+</script>
+{% endblock %}

@@ -1,0 +1,154 @@
+{% extends "base_reservaya.html" %}
+{% block title %}Editar — {{ negocio.nombre }}{% endblock %}
+{% block content %}
+<div class="row justify-content-center mt-4">
+  <div class="col-md-9">
+    <h3 class="mb-4">Editar negocio: {{ negocio.nombre }}</h3>
+
+    <form method="POST">
+      {% csrf_token %}
+      <input type="hidden" name="accion" value="guardar">
+      <input type="hidden" name="horario" id="horarioJson">
+
+      <div class="card mb-4">
+        <div class="card-header fw-semibold">Datos del negocio</div>
+        <div class="card-body">
+          <div class="mb-3">
+            <label class="form-label">Nombre</label>
+            <input type="text" name="nombre" class="form-control" value="{{ negocio.nombre }}" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Dirección</label>
+            <input type="text" name="direccion" class="form-control" value="{{ negocio.direccion }}">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Teléfono</label>
+            <input type="text" name="telefono" class="form-control" value="{{ negocio.telefono }}">
+          </div>
+        </div>
+      </div>
+
+      <!-- Horario -->
+      <div class="card mb-4">
+        <div class="card-header fw-semibold">Horario de atención</div>
+        <div class="card-body">
+          <div class="table-responsive">
+            <table class="table table-sm">
+              <thead><tr><th>Día</th><th>¿Abierto?</th><th>Apertura</th><th>Cierre</th></tr></thead>
+              <tbody id="tablaHorario"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Servicios -->
+      <div class="card mb-4">
+        <div class="card-header fw-semibold">Servicios</div>
+        <div class="card-body">
+          <div id="serviciosLista"></div>
+          <button type="button" class="btn btn-outline-secondary btn-sm mt-2" onclick="agregarServicio(null)">
+            <i class="fa-solid fa-plus"></i> Agregar servicio
+          </button>
+        </div>
+      </div>
+
+      <!-- Empleados -->
+      <div class="card mb-4">
+        <div class="card-header fw-semibold">Empleados</div>
+        <div class="card-body">
+          <div id="empleadosLista"></div>
+          <button type="button" class="btn btn-outline-secondary btn-sm mt-2" onclick="agregarEmpleado(null)">
+            <i class="fa-solid fa-plus"></i> Agregar empleado
+          </button>
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-success btn-lg">
+        <i class="fa-solid fa-floppy-disk me-1"></i> Guardar cambios
+      </button>
+      <a href="{% url 'reserva_ya:detalle_negocio' negocio.slug %}" class="btn btn-secondary btn-lg ms-2">Cancelar</a>
+    </form>
+  </div>
+</div>
+
+<script>
+  const horarioInicial = {{ horario_json|safe }};
+  const serviciosIniciales = {{ servicios_json|safe }};
+  const empleadosIniciales = {{ empleados_json|safe }};
+
+  const dias = [
+    {num:'1',nombre:'Lunes'},{num:'2',nombre:'Martes'},{num:'3',nombre:'Miércoles'},
+    {num:'4',nombre:'Jueves'},{num:'5',nombre:'Viernes'},{num:'6',nombre:'Sábado'},{num:'7',nombre:'Domingo'},
+  ];
+
+  function renderTablaHorario(horario) {
+    const tbody = document.getElementById('tablaHorario');
+    tbody.innerHTML = dias.map(d => {
+      const info = horario[d.num] || {};
+      const abierto = !!info.apertura;
+      return `<tr>
+        <td>${d.nombre}</td>
+        <td><input type="checkbox" class="form-check-input" onchange="toggleDia(this,'${d.num}')" ${abierto ? 'checked' : ''}></td>
+        <td><input type="time" id="ap${d.num}" class="form-control form-control-sm" value="${info.apertura || '09:00'}" ${abierto ? '' : 'disabled'}></td>
+        <td><input type="time" id="ci${d.num}" class="form-control form-control-sm" value="${info.cierre || '18:00'}" ${abierto ? '' : 'disabled'}></td>
+      </tr>`;
+    }).join('');
+  }
+
+  function toggleDia(cb, num) {
+    document.getElementById('ap' + num).disabled = !cb.checked;
+    document.getElementById('ci' + num).disabled = !cb.checked;
+  }
+
+  function recogerHorario() {
+    const h = {};
+    dias.forEach(d => {
+      const cb = document.querySelector(`#tablaHorario tr td input[type=checkbox][onchange*="'${d.num}'"]`);
+      if (cb && cb.checked) {
+        h[d.num] = {
+          apertura: document.getElementById('ap' + d.num).value,
+          cierre: document.getElementById('ci' + d.num).value,
+        };
+      }
+    });
+    return h;
+  }
+
+  function agregarServicio(s) {
+    const lista = document.getElementById('serviciosLista');
+    const div = document.createElement('div');
+    div.className = 'input-group mb-2';
+    div.innerHTML = `
+      <input type="hidden" name="servicio_id[]" value="${s ? s.pk : ''}">
+      <input type="text" name="servicio_nombre[]" class="form-control" placeholder="Nombre del servicio" value="${s ? s.nombre : ''}" required>
+      <input type="number" name="servicio_duracion[]" class="form-control" style="max-width:120px" placeholder="Min" min="5" value="${s ? s.duracion_minutos : ''}" required>
+      <span class="input-group-text">min</span>
+      <button type="button" class="btn btn-outline-danger" onclick="this.parentElement.remove()">
+        <i class="fa-solid fa-xmark"></i>
+      </button>`;
+    lista.appendChild(div);
+  }
+
+  function agregarEmpleado(e) {
+    const lista = document.getElementById('empleadosLista');
+    const div = document.createElement('div');
+    div.className = 'input-group mb-2';
+    div.innerHTML = `
+      <input type="hidden" name="empleado_id[]" value="${e ? e.pk : ''}">
+      <input type="text" name="empleado_nombre[]" class="form-control" placeholder="Nombre del empleado" value="${e ? e.nombre : ''}">
+      <button type="button" class="btn btn-outline-danger" onclick="this.parentElement.remove()">
+        <i class="fa-solid fa-xmark"></i>
+      </button>`;
+    lista.appendChild(div);
+  }
+
+  // Pre-llenar con datos existentes
+  renderTablaHorario(horarioInicial);
+  serviciosIniciales.forEach(s => agregarServicio(s));
+  empleadosIniciales.forEach(e => agregarEmpleado(e));
+
+  document.querySelector('form').addEventListener('submit', function() {
+    document.getElementById('horarioJson').value = JSON.stringify(recogerHorario());
+  });
+</script>
+{% endblock %}

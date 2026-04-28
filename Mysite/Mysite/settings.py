@@ -43,6 +43,7 @@ INSTALLED_APPS = [
     "polls",
     "ilustres",
     "payments",
+    "reserva_ya",
     "django_icons",
     "django_bootstrap5",
     "rest_framework",
@@ -173,6 +174,8 @@ SOCIALACCOUNT_AUTO_SIGNUP = True
 ACCOUNT_EMAIL_VERIFICATION = 'none'
 SOCIALACCOUNT_EMAIL_AUTHENTICATION = True
 SOCIALACCOUNT_EMAIL_AUTHENTICATION_AUTO_CONNECT = True
+
+GOOGLE_PLACES_API_KEY = config('GOOGLE_PLACES_API_KEY', default='')
 
 SOCIALACCOUNT_PROVIDERS = {
     'google': {
