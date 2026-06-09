@@ -303,6 +303,27 @@
   </div>
 </section>
 
+<!-- Referencias -->
+<section class="py-3" style="background:#f8fafc; border-top:1px solid #e2e8f0;">
+  <div class="container">
+    <button class="btn btn-link text-secondary text-decoration-none p-0 d-flex align-items-center gap-2"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#referencias-panel"
+            aria-expanded="false"
+            aria-controls="referencias-panel">
+      <i class="fa-solid fa-bookmark" style="color:#F97316; font-size:0.85rem;"></i>
+      <span style="font-size:0.85rem;">Referencias</span>
+      <i class="fa-solid fa-chevron-down" style="font-size:0.7rem; transition:transform .2s;" id="ref-chevron"></i>
+    </button>
+    <div class="collapse mt-2" id="referencias-panel">
+      <ul class="list-unstyled mb-0 ps-1" style="font-size:0.82rem;">
+        <li><a href="https://land-book.com/" target="_blank" rel="noopener" class="text-secondary">land-book.com</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
 <!-- Footer -->
 <footer class="py-5" style="background:#1e293b; color:#94a3b8; font-size:0.875rem;">
   <div class="container">
@@ -352,6 +373,13 @@
   }, { threshold: 0.2 });
 
   document.querySelectorAll('.animate-up').forEach(el => observer.observe(el));
+
+  const refPanel = document.getElementById('referencias-panel');
+  const refChevron = document.getElementById('ref-chevron');
+  if (refPanel) {
+    refPanel.addEventListener('show.bs.collapse', () => refChevron.style.transform = 'rotate(180deg)');
+    refPanel.addEventListener('hide.bs.collapse', () => refChevron.style.transform = 'rotate(0deg)');
+  }
 </script>
 
 {% endblock content %}
