@@ -36,17 +36,27 @@ def search_places(query):
         return []
 
 
-def nearby_places(lat, lng, radius=1500):
+def _distancia_metros(lat1, lng1, lat2, lng2):
+    from math import radians, sin, cos, asin, sqrt
+    lat1, lng1, lat2, lng2 = map(radians, (lat1, lng1, lat2, lng2))
+    a = sin((lat2 - lat1) / 2) ** 2 + cos(lat1) * cos(lat2) * sin((lng2 - lng1) / 2) ** 2
+    return 6371000 * 2 * asin(sqrt(a))
+
+
+def nearby_places(lat, lng, max_dist=500):
     key = getattr(settings, 'GOOGLE_PLACES_API_KEY', '')
     if not key:
         logger.warning("GOOGLE_PLACES_API_KEY no configurada — nearby_places retorna vacío")
         return []
     try:
+        # rankby=distance ordena del más cercano al más lejano; es
+        # incompatible con radius, así que el límite max_dist se aplica
+        # localmente con las coordenadas de cada resultado.
         r = requests.get(
             f"{PLACES_BASE}/nearbysearch/json",
             params={
                 "location": f"{lat},{lng}",
-                "radius": radius,
+                "rankby": "distance",
                 "type": "establishment",
                 "key": key,
                 "language": "es",
@@ -58,18 +68,26 @@ def nearby_places(lat, lng, radius=1500):
         if status not in ("OK", "ZERO_RESULTS"):
             logger.error("Google Places nearbysearch status: %s — %s", status, data.get("error_message", ""))
             return []
-        negocios = [
-            p for p in data.get("results", [])
-            if not {"locality", "political", "neighborhood", "sublocality"} & set(p.get("types", []))
-        ]
-        return [
-            {
+        resultados = []
+        for p in data.get("results", []):
+            if {"locality", "political", "neighborhood", "sublocality"} & set(p.get("types", [])):
+                continue
+            loc = p.get("geometry", {}).get("location", {})
+            try:
+                distancia = _distancia_metros(lat, lng, loc["lat"], loc["lng"])
+            except (KeyError, TypeError):
+                continue
+            if distancia > max_dist:
+                continue
+            resultados.append({
                 "place_id": p["place_id"],
                 "nombre": p["name"],
                 "direccion": p.get("vicinity", ""),
-            }
-            for p in negocios[:12]
-        ]
+                "distancia_m": round(distancia),
+            })
+            if len(resultados) == 12:
+                break
+        return resultados
     except Exception as e:
         logger.exception("Error llamando Google Places nearbysearch: %s", e)
         return []

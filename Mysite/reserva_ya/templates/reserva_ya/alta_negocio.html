@@ -177,7 +177,9 @@
     contenedor.innerHTML = lista.map(r => `
       <div class="d-flex justify-content-between align-items-center border rounded p-2 mb-2 bg-white">
         <div>
-          <strong>${r.nombre}</strong><br>
+          <strong>${r.nombre}</strong>
+          ${r.distancia_m != null ? `<span class="badge rounded-pill ms-1 bg-ry-soft text-ry">a ${r.distancia_m} m</span>` : ''}
+          <br>
           <small class="text-muted">${r.direccion}</small>
         </div>
         <button type="button" class="btn btn-sm btn-primary ms-2 flex-shrink-0" onclick="seleccionarPlace('${r.place_id}')">Seleccionar</button>
