@@ -93,10 +93,15 @@
         </div>
         <hr class="my-2">
         {% endif %}
-        <div class="input-group mb-3">
+        <div class="input-group mb-2">
           <input type="text" id="buscarInput" class="form-control" placeholder="Ej: Peluquería, Dentista, Spa...">
           <button class="btn btn-primary" onclick="buscarNegocio()">
             <i class="fa-solid fa-magnifying-glass"></i> Buscar
+          </button>
+        </div>
+        <div class="text-center mb-3">
+          <button type="button" class="btn btn-link btn-sm text-decoration-none" id="btnCercaDeMi" onclick="buscarCercaDeMi()">
+            <i class="fa-solid fa-location-crosshairs me-1"></i> Ver lugares cerca de mí
           </button>
         </div>
         <div id="buscarResultados"></div>
@@ -112,6 +117,27 @@
     if (e.key === 'Enter') buscarNegocio();
   });
 
+  function renderBusqueda(lista, contenedor) {
+    if (!lista.length) {
+      contenedor.innerHTML = '<p class="text-muted">Sin resultados.</p>';
+      return;
+    }
+    contenedor.innerHTML = lista.map(r => `
+      <div class="d-flex justify-content-between align-items-center border rounded p-2 mb-2">
+        <div>
+          <strong>${r.nombre}</strong>
+          ${r.en_sistema ? '<span class="badge bg-success ms-1">En sistema</span>' : ''}
+          ${r.distancia_m != null ? `<span class="badge rounded-pill ms-1 bg-ry-soft text-ry">a ${r.distancia_m} m</span>` : ''}
+          <br><small class="text-muted">${r.direccion || ''}</small>
+        </div>
+        ${r.en_sistema
+          ? `<a href="/reserva_ya/${r.slug}/" class="btn btn-sm btn-primary ms-2 flex-shrink-0">Reservar</a>`
+          : `<span class="btn btn-sm btn-outline-secondary disabled ms-2 flex-shrink-0">No registrado</span>`
+        }
+      </div>
+    `).join('');
+  }
+
   function buscarNegocio() {
     const q = document.getElementById('buscarInput').value.trim();
     if (!q) return;
@@ -120,25 +146,45 @@
 
     fetch(`${buscarUrl}?q=${encodeURIComponent(q)}`)
       .then(r => r.json())
-      .then(data => {
-        if (!data.resultados.length) {
-          contenedor.innerHTML = '<p class="text-muted">Sin resultados.</p>';
-          return;
-        }
-        contenedor.innerHTML = data.resultados.map(r => `
-          <div class="d-flex justify-content-between align-items-center border rounded p-2 mb-2">
-            <div>
-              <strong>${r.nombre}</strong>
-              ${r.en_sistema ? '<span class="badge bg-success ms-1">En sistema</span>' : ''}
-              <br><small class="text-muted">${r.direccion || ''}</small>
-            </div>
-            ${r.en_sistema
-              ? `<a href="/reserva_ya/${r.slug}/" class="btn btn-sm btn-primary">Reservar</a>`
-              : `<span class="btn btn-sm btn-outline-secondary disabled">No registrado</span>`
-            }
-          </div>
-        `).join('');
-      });
+      .then(data => renderBusqueda(data.resultados, contenedor));
+  }
+
+  function buscarCercaDeMi() {
+    const contenedor = document.getElementById('buscarResultados');
+    const boton = document.getElementById('btnCercaDeMi');
+
+    if (!navigator.geolocation) {
+      contenedor.innerHTML = '<p class="text-danger text-center">Tu navegador no soporta geolocalización.</p>';
+      return;
+    }
+
+    boton.disabled = true;
+    contenedor.innerHTML = '<p class="text-muted text-center"><i class="fa-solid fa-location-crosshairs fa-fade me-1"></i> Obteniendo tu ubicación...</p>';
+
+    navigator.geolocation.getCurrentPosition(pos => {
+      contenedor.innerHTML = '<p class="text-muted text-center">Buscando lugares cercanos...</p>';
+      fetch(`${buscarUrl}?lat=${pos.coords.latitude}&lng=${pos.coords.longitude}`)
+        .then(r => {
+          if (!r.ok) { contenedor.innerHTML = `<p class="text-danger text-center">Error del servidor: ${r.status}</p>`; return Promise.reject(); }
+          return r.json();
+        })
+        .then(data => {
+          boton.disabled = false;
+          renderBusqueda(data.resultados, contenedor);
+        })
+        .catch(err => {
+          boton.disabled = false;
+          if (err) contenedor.innerHTML = `<p class="text-danger text-center">Error de conexión: ${err}</p>`;
+        });
+    }, err => {
+      boton.disabled = false;
+      const mensajes = {
+        1: 'No diste permiso para usar tu ubicación. Actívalo en tu navegador e intenta de nuevo.',
+        2: 'No pudimos determinar tu ubicación. Intenta de nuevo.',
+        3: 'La ubicación tardó demasiado. Intenta de nuevo.',
+      };
+      contenedor.innerHTML = `<p class="text-warning text-center">${mensajes[err.code] || 'No pudimos obtener tu ubicación.'}</p>`;
+    }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 60000 });
   }
 </script>
 {% endblock %}

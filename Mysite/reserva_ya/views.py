@@ -8,7 +8,7 @@ from django.db import transaction
 from django.http import JsonResponse
 from django.utils.text import slugify
 from .models import Negocio, Servicio, Empleado, Reservacion
-from .google_places import search_places, get_place_details, nearby_places
+from .google_places import search_places, get_place_details, nearby_places, nearby_places_prominentes
 
 
 def index(request):
@@ -111,6 +111,35 @@ def alta_negocio(request):
 
 
 def buscar_negocio(request):
+    lat = request.GET.get('lat')
+    lng = request.GET.get('lng')
+    if lat and lng:
+        try:
+            lat, lng = float(lat), float(lng)
+        except (ValueError, TypeError):
+            return JsonResponse({'error': 'Coordenadas inválidas'}, status=400)
+        lugares = nearby_places_prominentes(lat, lng)
+        registrados = {
+            n['google_place_id']: n
+            for n in Negocio.objects.filter(
+                activo=True, google_place_id__in=[p['place_id'] for p in lugares]
+            ).values('nombre', 'slug', 'direccion', 'google_place_id')
+        }
+        resultados = []
+        for p in lugares:
+            n = registrados.get(p['place_id'])
+            if n:
+                resultados.append({
+                    'nombre': n['nombre'],
+                    'slug': n['slug'],
+                    'direccion': n['direccion'] or p['direccion'],
+                    'distancia_m': p['distancia_m'],
+                    'en_sistema': True,
+                })
+            else:
+                resultados.append({**p, 'en_sistema': False})
+        return JsonResponse({'resultados': resultados})
+
     query = request.GET.get('q', '').strip()
     if not query:
         return JsonResponse({'resultados': []})

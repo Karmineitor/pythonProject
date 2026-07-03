@@ -43,23 +43,20 @@ def _distancia_metros(lat1, lng1, lat2, lng2):
     return 6371000 * 2 * asin(sqrt(a))
 
 
-def nearby_places(lat, lng, max_dist=500):
+def _nearby_search(lat, lng, params_extra, max_dist=None):
     key = getattr(settings, 'GOOGLE_PLACES_API_KEY', '')
     if not key:
-        logger.warning("GOOGLE_PLACES_API_KEY no configurada — nearby_places retorna vacío")
+        logger.warning("GOOGLE_PLACES_API_KEY no configurada — nearby search retorna vacío")
         return []
     try:
-        # rankby=distance ordena del más cercano al más lejano; es
-        # incompatible con radius, así que el límite max_dist se aplica
-        # localmente con las coordenadas de cada resultado.
         r = requests.get(
             f"{PLACES_BASE}/nearbysearch/json",
             params={
                 "location": f"{lat},{lng}",
-                "rankby": "distance",
                 "type": "establishment",
                 "key": key,
                 "language": "es",
+                **params_extra,
             },
             timeout=5,
         )
@@ -77,7 +74,7 @@ def nearby_places(lat, lng, max_dist=500):
                 distancia = _distancia_metros(lat, lng, loc["lat"], loc["lng"])
             except (KeyError, TypeError):
                 continue
-            if distancia > max_dist:
+            if max_dist is not None and distancia > max_dist:
                 continue
             resultados.append({
                 "place_id": p["place_id"],
@@ -91,6 +88,20 @@ def nearby_places(lat, lng, max_dist=500):
     except Exception as e:
         logger.exception("Error llamando Google Places nearbysearch: %s", e)
         return []
+
+
+def nearby_places(lat, lng, max_dist=500):
+    """Lugares ordenados del más cercano al más lejano, hasta max_dist metros.
+
+    rankby=distance es incompatible con radius, así que el límite se
+    aplica localmente con las coordenadas de cada resultado.
+    """
+    return _nearby_search(lat, lng, {"rankby": "distance"}, max_dist=max_dist)
+
+
+def nearby_places_prominentes(lat, lng, radius=1500):
+    """Lugares cercanos ordenados por prominencia (popularidad en Google)."""
+    return _nearby_search(lat, lng, {"radius": radius})
 
 
 def get_place_details(place_id):
