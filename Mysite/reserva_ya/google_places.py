@@ -36,6 +36,45 @@ def search_places(query):
         return []
 
 
+def nearby_places(lat, lng, radius=1500):
+    key = getattr(settings, 'GOOGLE_PLACES_API_KEY', '')
+    if not key:
+        logger.warning("GOOGLE_PLACES_API_KEY no configurada — nearby_places retorna vacío")
+        return []
+    try:
+        r = requests.get(
+            f"{PLACES_BASE}/nearbysearch/json",
+            params={
+                "location": f"{lat},{lng}",
+                "radius": radius,
+                "type": "establishment",
+                "key": key,
+                "language": "es",
+            },
+            timeout=5,
+        )
+        data = r.json()
+        status = data.get("status")
+        if status not in ("OK", "ZERO_RESULTS"):
+            logger.error("Google Places nearbysearch status: %s — %s", status, data.get("error_message", ""))
+            return []
+        negocios = [
+            p for p in data.get("results", [])
+            if not {"locality", "political", "neighborhood", "sublocality"} & set(p.get("types", []))
+        ]
+        return [
+            {
+                "place_id": p["place_id"],
+                "nombre": p["name"],
+                "direccion": p.get("vicinity", ""),
+            }
+            for p in negocios[:12]
+        ]
+    except Exception as e:
+        logger.exception("Error llamando Google Places nearbysearch: %s", e)
+        return []
+
+
 def get_place_details(place_id):
     key = getattr(settings, 'GOOGLE_PLACES_API_KEY', '')
     if not key:

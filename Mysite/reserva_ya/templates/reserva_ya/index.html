@@ -1,19 +1,67 @@
 {% extends "base_reservaya.html" %}
 {% block title %}Reserva Ya{% endblock %}
 {% block content %}
-<div class="row justify-content-center mt-5">
-  <div class="col-md-8 text-center">
-    <h1 class="mb-2">Reserva Ya</h1>
-    <p class="text-muted mb-5">Agenda citas en tu negocio favorito o registra el tuyo.</p>
-    <div class="d-flex flex-column align-items-center gap-3">
 
-      <button class="btn btn-outline-primary btn-lg px-5 py-3 w-100" style="max-width:320px;" data-bs-toggle="modal" data-bs-target="#modalBuscar">
-        <i class="fa-solid fa-magnifying-glass me-2"></i> Buscar negocio
+<!-- Hero -->
+<div class="text-center mt-5 mb-5">
+  <span class="d-inline-flex align-items-center justify-content-center rounded-circle mb-3 bg-ry-soft"
+        style="width: 72px; height: 72px;">
+    <i class="fa-solid fa-calendar-check fa-2x text-ry"></i>
+  </span>
+  <h1 class="fw-bold mb-2">Reserva<span class="text-ry">Ya</span></h1>
+  <p class="text-secondary mb-0 mx-auto" style="max-width: 420px;">
+    Agenda citas en tu negocio favorito en segundos, o registra el tuyo y recibe reservaciones en línea.
+  </p>
+</div>
+
+<!-- Acciones -->
+<div class="row g-4 justify-content-center mb-5">
+  <div class="col-md-5 col-lg-4">
+    <div class="card h-100 text-center p-4">
+      <span class="d-inline-flex align-items-center justify-content-center rounded-circle mb-3 mx-auto bg-ry-soft"
+            style="width: 56px; height: 56px;">
+        <i class="fa-solid fa-magnifying-glass fa-lg text-ry"></i>
+      </span>
+      <h5 class="fw-bold">Quiero reservar</h5>
+      <p class="text-secondary" style="font-size: 0.9rem;">Encuentra peluquerías, consultorios, spas y más. Elige día y hora sin llamadas.</p>
+      <button class="btn btn-primary mt-auto" data-bs-toggle="modal" data-bs-target="#modalBuscar">
+        Buscar negocio
       </button>
-
-      <a href="{% url 'reserva_ya:alta_negocio' %}" class="btn btn-primary btn-lg px-5 py-3 w-100" style="max-width:320px;">
-        <i class="fa-solid fa-store me-2"></i> Dar de alta negocio
+    </div>
+  </div>
+  <div class="col-md-5 col-lg-4">
+    <div class="card h-100 text-center p-4">
+      <span class="d-inline-flex align-items-center justify-content-center rounded-circle mb-3 mx-auto bg-ry-soft"
+            style="width: 56px; height: 56px;">
+        <i class="fa-solid fa-store fa-lg text-ry"></i>
+      </span>
+      <h5 class="fw-bold">Tengo un negocio</h5>
+      <p class="text-secondary" style="font-size: 0.9rem;">Registra tu negocio, configura servicios y horarios, y deja que tus clientes agenden solos.</p>
+      <a href="{% url 'reserva_ya:alta_negocio' %}" class="btn btn-outline-primary mt-auto">
+        Dar de alta mi negocio
       </a>
+    </div>
+  </div>
+</div>
+
+<!-- Cómo funciona -->
+<div class="text-center mb-4">
+  <p class="text-secondary fw-semibold mb-4" style="letter-spacing: 0.06em; font-size: 0.8rem;">¿CÓMO FUNCIONA?</p>
+  <div class="row g-4 justify-content-center">
+    <div class="col-md-3 col-sm-4">
+      <div class="fw-bold text-ry mb-1" style="font-size: 1.5rem;">1</div>
+      <div class="fw-semibold mb-1">Busca</div>
+      <div class="text-secondary" style="font-size: 0.85rem;">Encuentra el negocio por nombre o categoría.</div>
+    </div>
+    <div class="col-md-3 col-sm-4">
+      <div class="fw-bold text-ry mb-1" style="font-size: 1.5rem;">2</div>
+      <div class="fw-semibold mb-1">Elige horario</div>
+      <div class="text-secondary" style="font-size: 0.85rem;">Consulta la disponibilidad real y escoge tu hora.</div>
+    </div>
+    <div class="col-md-3 col-sm-4">
+      <div class="fw-bold text-ry mb-1" style="font-size: 1.5rem;">3</div>
+      <div class="fw-semibold mb-1">Confirma</div>
+      <div class="text-secondary" style="font-size: 0.85rem;">Recibe tu confirmación al instante. Listo.</div>
     </div>
   </div>
 </div>
@@ -23,7 +71,7 @@
   <div class="modal-dialog modal-lg">
     <div class="modal-content">
       <div class="modal-header">
-        <h5 class="modal-title" id="modalBuscarLabel">Buscar negocio</h5>
+        <h5 class="modal-title" id="modalBuscarLabel"><i class="fa-solid fa-magnifying-glass me-2 text-ry"></i>Buscar negocio</h5>
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
       <div class="modal-body">

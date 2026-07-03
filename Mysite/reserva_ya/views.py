@@ -8,7 +8,7 @@ from django.db import transaction
 from django.http import JsonResponse
 from django.utils.text import slugify
 from .models import Negocio, Servicio, Empleado, Reservacion
-from .google_places import search_places, get_place_details
+from .google_places import search_places, get_place_details, nearby_places
 
 
 def index(request):
@@ -38,6 +38,17 @@ def alta_negocio(request):
                 return JsonResponse({'error': 'GOOGLE_PLACES_API_KEY no está configurada en el servidor'}, status=500)
             resultados = search_places(query)
             return JsonResponse({'resultados': resultados})
+
+        if accion == 'cercanos':
+            try:
+                lat = float(request.POST.get('lat', ''))
+                lng = float(request.POST.get('lng', ''))
+            except (ValueError, TypeError):
+                return JsonResponse({'error': 'Coordenadas inválidas'}, status=400)
+            from django.conf import settings as dj_settings
+            if not getattr(dj_settings, 'GOOGLE_PLACES_API_KEY', ''):
+                return JsonResponse({'error': 'GOOGLE_PLACES_API_KEY no está configurada en el servidor'}, status=500)
+            return JsonResponse({'resultados': nearby_places(lat, lng)})
 
         if accion == 'seleccionar':
             place_id = request.POST.get('place_id', '')

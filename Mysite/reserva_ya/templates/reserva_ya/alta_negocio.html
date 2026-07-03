@@ -2,18 +2,49 @@
 {% block title %}Dar de alta negocio{% endblock %}
 {% block content %}
 <div class="row justify-content-center mt-4">
-  <div class="col-md-9">
-    <h3 class="mb-4">Registrar negocio</h3>
+  <div class="col-md-9 col-lg-8">
+    <div class="text-center mb-4">
+      <h3 class="fw-bold mb-1">Registra tu negocio</h3>
+      <p class="text-secondary mb-0">Encuéntralo en Google y completa su configuración en minutos.</p>
+    </div>
 
-    <!-- Paso 1: Búsqueda Google Places -->
+    <!-- Paso 1: Encontrar el negocio -->
     <div class="card mb-4">
-      <div class="card-header fw-semibold"><i class="fa-brands fa-google me-1"></i> Buscar en Google Places</div>
+      <div class="card-header d-flex align-items-center gap-2">
+        <span class="icono-seccion"><i class="fa-solid fa-magnifying-glass-location"></i></span>
+        <span class="fw-semibold">Paso 1 · Encuentra tu negocio</span>
+      </div>
       <div class="card-body">
+        <label class="form-label text-secondary" style="font-size: 0.85rem;">Busca por nombre o dirección</label>
         <div class="input-group">
-          <input type="text" id="googleQuery" class="form-control" placeholder="Nombre de tu negocio o dirección...">
-          <button class="btn btn-outline-primary" onclick="buscarGoogle()" type="button">Buscar</button>
+          <input type="text" id="googleQuery" class="form-control" placeholder="Ej. Estética Rosy, Av. Reforma 100...">
+          <button class="btn btn-primary" onclick="buscarGoogle()" type="button">
+            <i class="fa-solid fa-magnifying-glass me-1"></i> Buscar
+          </button>
         </div>
         <div id="googleResultados" class="mt-3"></div>
+
+        <div class="d-flex align-items-center my-3">
+          <hr class="flex-grow-1">
+          <span class="px-3 text-secondary" style="font-size: 0.8rem;">o</span>
+          <hr class="flex-grow-1">
+        </div>
+
+        <!-- Lugares cercanos -->
+        <div class="text-center">
+          <button type="button" class="btn btn-outline-primary" onclick="buscarCercanos()" id="btnCercanos">
+            <i class="fa-solid fa-location-crosshairs me-1"></i> Buscar lugares cerca de mí
+          </button>
+          <div class="text-secondary mt-1" style="font-size: 0.78rem;">Usaremos la ubicación de tu dispositivo para mostrarte negocios cercanos.</div>
+        </div>
+        <div id="cercanosResultados" class="mt-3"></div>
+
+        <div class="text-center mt-2">
+          <button type="button" class="btn btn-link btn-sm text-secondary"
+                  onclick="mostrarFormulario({nombre:'',direccion:'',telefono:'',horario:{}},'')">
+            ¿No aparece? Ingresar manualmente
+          </button>
+        </div>
       </div>
     </div>
 
@@ -25,7 +56,10 @@
       <input type="hidden" name="horario" id="horarioJson">
 
       <div class="card mb-4">
-        <div class="card-header fw-semibold">Datos del negocio</div>
+        <div class="card-header d-flex align-items-center gap-2">
+          <span class="icono-seccion"><i class="fa-solid fa-store"></i></span>
+          <span class="fw-semibold">Paso 2 · Datos del negocio</span>
+        </div>
         <div class="card-body">
           <div class="mb-3">
             <label class="form-label">Nombre</label>
@@ -44,10 +78,13 @@
 
       <!-- Horario -->
       <div class="card mb-4">
-        <div class="card-header fw-semibold">Horario de atención</div>
+        <div class="card-header d-flex align-items-center gap-2">
+          <span class="icono-seccion"><i class="fa-regular fa-clock"></i></span>
+          <span class="fw-semibold">Horario de atención</span>
+        </div>
         <div class="card-body">
           <div class="table-responsive">
-            <table class="table table-sm">
+            <table class="table table-sm align-middle">
               <thead><tr><th>Día</th><th>¿Abierto?</th><th>Apertura</th><th>Cierre</th></tr></thead>
               <tbody id="tablaHorario"></tbody>
             </table>
@@ -57,7 +94,10 @@
 
       <!-- Servicios -->
       <div class="card mb-4">
-        <div class="card-header fw-semibold">Servicios</div>
+        <div class="card-header d-flex align-items-center gap-2">
+          <span class="icono-seccion"><i class="fa-solid fa-scissors"></i></span>
+          <span class="fw-semibold">Servicios</span>
+        </div>
         <div class="card-body">
           <div id="serviciosLista"></div>
           <button type="button" class="btn btn-outline-secondary btn-sm mt-2" onclick="agregarServicio()">
@@ -68,7 +108,10 @@
 
       <!-- Empleados -->
       <div class="card mb-4">
-        <div class="card-header fw-semibold">Empleados</div>
+        <div class="card-header d-flex align-items-center gap-2">
+          <span class="icono-seccion"><i class="fa-solid fa-user-group"></i></span>
+          <span class="fw-semibold">Empleados</span>
+        </div>
         <div class="card-body">
           <div id="empleadosLista"></div>
           <button type="button" class="btn btn-outline-secondary btn-sm mt-2" onclick="agregarEmpleado()">
@@ -77,10 +120,12 @@
         </div>
       </div>
 
-      <button type="submit" class="btn btn-success btn-lg">
-        <i class="fa-solid fa-floppy-disk me-1"></i> Guardar configuración
-      </button>
-      <a href="{% url 'reserva_ya:index' %}" class="btn btn-secondary btn-lg ms-2">Cancelar</a>
+      <div class="d-flex gap-2 mb-5">
+        <button type="submit" class="btn btn-primary btn-lg">
+          <i class="fa-solid fa-floppy-disk me-1"></i> Guardar configuración
+        </button>
+        <a href="{% url 'reserva_ya:index' %}" class="btn btn-outline-secondary btn-lg">Cancelar</a>
+      </div>
     </form>
   </div>
 </div>
@@ -128,6 +173,18 @@
     return h;
   }
 
+  function renderResultados(lista, contenedor) {
+    contenedor.innerHTML = lista.map(r => `
+      <div class="d-flex justify-content-between align-items-center border rounded p-2 mb-2 bg-white">
+        <div>
+          <strong>${r.nombre}</strong><br>
+          <small class="text-muted">${r.direccion}</small>
+        </div>
+        <button type="button" class="btn btn-sm btn-primary ms-2 flex-shrink-0" onclick="seleccionarPlace('${r.place_id}')">Seleccionar</button>
+      </div>
+    `).join('');
+  }
+
   function buscarGoogle() {
     const q = document.getElementById('googleQuery').value.trim();
     if (!q) return;
@@ -147,18 +204,53 @@
         mostrarFormulario({nombre:'', direccion:'', telefono:'', horario:{}}, '');
         return;
       }
-      contenedor.innerHTML = data.resultados.map(r => `
-        <div class="d-flex justify-content-between align-items-center border rounded p-2 mb-2">
-          <div>
-            <strong>${r.nombre}</strong><br>
-            <small class="text-muted">${r.direccion}</small>
-          </div>
-          <button type="button" class="btn btn-sm btn-primary" onclick="seleccionarPlace('${r.place_id}')">Seleccionar</button>
-        </div>
-      `).join('') + `<button type="button" class="btn btn-link btn-sm" onclick="mostrarFormulario({nombre:'',direccion:'',telefono:'',horario:{}},'')">Ingresar manualmente</button>`;
+      renderResultados(data.resultados, contenedor);
     }).catch(err => {
       if (err) contenedor.innerHTML = `<p class="text-danger">Error de conexión: ${err}</p>`;
     });
+  }
+
+  function buscarCercanos() {
+    const contenedor = document.getElementById('cercanosResultados');
+    const boton = document.getElementById('btnCercanos');
+
+    if (!navigator.geolocation) {
+      contenedor.innerHTML = '<p class="text-danger text-center">Tu navegador no soporta geolocalización.</p>';
+      return;
+    }
+
+    boton.disabled = true;
+    contenedor.innerHTML = '<p class="text-muted text-center"><i class="fa-solid fa-location-crosshairs fa-fade me-1"></i> Obteniendo tu ubicación...</p>';
+
+    navigator.geolocation.getCurrentPosition(pos => {
+      contenedor.innerHTML = '<p class="text-muted text-center">Buscando lugares cercanos...</p>';
+      fetch(altaUrl, {
+        method: 'POST',
+        headers: {'X-CSRFToken': csrfToken, 'Content-Type': 'application/x-www-form-urlencoded'},
+        body: `accion=cercanos&lat=${pos.coords.latitude}&lng=${pos.coords.longitude}`,
+      }).then(r => {
+        if (!r.ok) { contenedor.innerHTML = `<p class="text-danger text-center">Error del servidor: ${r.status} ${r.statusText}</p>`; return Promise.reject(); }
+        return r.json();
+      }).then(data => {
+        boton.disabled = false;
+        if (!data.resultados || !data.resultados.length) {
+          contenedor.innerHTML = '<p class="text-muted text-center">No encontramos lugares cercanos. Intenta la búsqueda por nombre.</p>';
+          return;
+        }
+        renderResultados(data.resultados, contenedor);
+      }).catch(err => {
+        boton.disabled = false;
+        if (err) contenedor.innerHTML = `<p class="text-danger text-center">Error de conexión: ${err}</p>`;
+      });
+    }, err => {
+      boton.disabled = false;
+      const mensajes = {
+        1: 'No diste permiso para usar tu ubicación. Actívalo en tu navegador e intenta de nuevo.',
+        2: 'No pudimos determinar tu ubicación. Intenta de nuevo.',
+        3: 'La ubicación tardó demasiado. Intenta de nuevo.',
+      };
+      contenedor.innerHTML = `<p class="text-warning text-center">${mensajes[err.code] || 'No pudimos obtener tu ubicación.'}</p>`;
+    }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 60000 });
   }
 
   function seleccionarPlace(placeId) {
@@ -178,7 +270,8 @@
     document.getElementById('negTelefono').value = data.telefono || '';
     renderTablaHorario(data.horario || {});
     document.getElementById('formNegocio').style.display = '';
-    agregarServicio();
+    const lista = document.getElementById('serviciosLista');
+    if (!lista.children.length) agregarServicio();
     document.getElementById('formNegocio').scrollIntoView({behavior:'smooth'});
   }
 
