@@ -1,0 +1,120 @@
+{% extends "base_hefestosoft.html" %}
+{% block title %}Vacantes Remotas{% endblock %}
+{% block meta_description %}Encuentra vacantes de programador remoto: desarrollo web, backend, frontend y más. Actualizado desde Jobicy.{% endblock %}
+
+{% block content %}
+
+<!-- Hero + buscador -->
+<section class="py-5" style="background: linear-gradient(135deg, #fff7ed 0%, #ffffff 60%);">
+  <div class="container text-center">
+    <h1 class="fw-bold mb-3" style="color: #1e293b;">
+      Vacantes de <span style="color: #F97316;">programador remoto</span>
+    </h1>
+    <p class="lead text-secondary mb-4" style="max-width: 560px; margin: 0 auto;">
+      Empleos remotos de desarrollo de software, actualizados desde Jobicy.
+    </p>
+    <form method="get" class="d-flex justify-content-center gap-2 mx-auto" style="max-width: 520px;">
+      <input type="search" name="q" value="{{ query }}" class="form-control form-control-lg"
+             placeholder="Ej. python, django, react, backend…" aria-label="Buscar vacantes">
+      <button type="submit" class="btn btn-lg fw-semibold text-white flex-shrink-0"
+              style="background: #F97316; border: none;">
+        <i class="fa-solid fa-magnifying-glass me-1"></i> Buscar
+      </button>
+    </form>
+  </div>
+</section>
+
+<!-- Resultados -->
+<section class="py-5 bg-white">
+  <div class="container">
+
+    {% if error_api %}
+      <div class="alert alert-warning text-center mx-auto" style="max-width: 560px;">
+        <i class="fa-solid fa-triangle-exclamation me-2"></i>
+        No pudimos consultar las vacantes en este momento. Intenta de nuevo en unos minutos.
+      </div>
+    {% elif not vacantes %}
+      <div class="text-center text-secondary py-5">
+        <i class="fa-regular fa-folder-open fa-2xl mb-3" style="color:#F97316;"></i>
+        <p class="mb-0">No encontramos vacantes para «{{ query }}». Prueba con otro término.</p>
+      </div>
+    {% else %}
+      <p class="text-secondary mb-4">
+        {{ vacantes|length }} vacante{{ vacantes|length|pluralize }}
+        {% if query %}para «{{ query }}»{% endif %}
+      </p>
+      <div class="row g-4">
+        {% for vacante in vacantes %}
+        <div class="col-lg-6">
+          <div class="card h-100 border-0 shadow-sm p-4" style="border-radius: 12px;">
+            <div class="d-flex align-items-start gap-3 mb-2">
+              {% if vacante.logo %}
+                <img src="{{ vacante.logo }}" alt="{{ vacante.empresa }}" class="rounded flex-shrink-0"
+                     style="width:48px; height:48px; object-fit:contain; background:#f8fafc;">
+              {% else %}
+                <span class="d-inline-flex align-items-center justify-content-center rounded flex-shrink-0"
+                      style="width:48px; height:48px; background:#FFF7ED;">
+                  <i class="fa-solid fa-building" style="color:#F97316;"></i>
+                </span>
+              {% endif %}
+              <div class="min-width-0">
+                <h5 class="fw-bold mb-1">{{ vacante.titulo }}</h5>
+                <div class="text-secondary" style="font-size:0.9rem;">{{ vacante.empresa }}</div>
+              </div>
+            </div>
+
+            <div class="d-flex flex-wrap gap-3 text-secondary mb-2" style="font-size:0.85rem;">
+              {% if vacante.ubicacion %}
+                <span><i class="fa-solid fa-earth-americas me-1" style="color:#F97316;"></i>{{ vacante.ubicacion }}</span>
+              {% endif %}
+              {% if vacante.tipo %}
+                <span><i class="fa-solid fa-briefcase me-1" style="color:#F97316;"></i>{{ vacante.tipo }}</span>
+              {% endif %}
+              {% if vacante.nivel and vacante.nivel != 'Any' %}
+                <span><i class="fa-solid fa-ranking-star me-1" style="color:#F97316;"></i>{{ vacante.nivel }}</span>
+              {% endif %}
+              {% if vacante.fecha %}
+                <span><i class="fa-regular fa-calendar me-1" style="color:#F97316;"></i>{{ vacante.fecha|date:"d M Y" }}</span>
+              {% endif %}
+            </div>
+
+            {% if vacante.salario %}
+              <div class="mb-2" style="font-size:0.9rem;">
+                <i class="fa-solid fa-money-bill-wave me-1" style="color:#16a34a;"></i>
+                <span class="fw-semibold" style="color:#16a34a;">{{ vacante.salario }}</span>
+              </div>
+            {% endif %}
+
+            {% if vacante.resumen %}
+              <p class="text-secondary mb-3" style="font-size:0.88rem;">{{ vacante.resumen|striptags|truncatewords:30 }}</p>
+            {% endif %}
+
+            {% if vacante.etiquetas %}
+              <div class="d-flex flex-wrap gap-1 mb-3">
+                {% for etiqueta in vacante.etiquetas %}
+                  <span class="badge rounded-pill" style="background:#FFF7ED; color:#F97316; font-weight:500;">{{ etiqueta }}</span>
+                {% endfor %}
+              </div>
+            {% endif %}
+
+            <a href="{{ vacante.url }}" target="_blank" rel="noopener"
+               class="btn btn-outline-primary btn-sm align-self-start mt-auto">
+              Ver vacante <i class="fa-solid fa-arrow-up-right-from-square ms-1" style="font-size:0.75rem;"></i>
+            </a>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+  </div>
+</section>
+
+<!-- Fuente -->
+<section class="py-3" style="background:#f8fafc; border-top:1px solid #e2e8f0;">
+  <div class="container text-center text-secondary" style="font-size:0.82rem;">
+    Vacantes provistas por <a href="https://jobicy.com" target="_blank" rel="noopener" class="text-secondary">Jobicy</a>.
+  </div>
+</section>
+
+{% endblock content %}

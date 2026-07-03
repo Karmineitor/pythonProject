@@ -44,6 +44,7 @@ INSTALLED_APPS = [
     "ilustres",
     "payments",
     "reserva_ya",
+    "vacantes",
     "django_icons",
     "django_bootstrap5",
     "rest_framework",
