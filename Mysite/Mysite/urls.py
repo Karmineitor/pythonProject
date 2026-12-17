@@ -20,7 +20,7 @@ from django.conf import settings
 from django.conf.urls.static import static
 from django.views.generic import TemplateView
 from django.contrib.sitemaps.views import sitemap
-from rest_framework.documentation import include_docs_urls
+from drf_spectacular.views import SpectacularAPIView, SpectacularSwaggerView
 from home.views import github_webhook
 from ilustres.sitemaps import IlustresStaticSitemap, PollsStaticSitemap
 
@@ -37,7 +37,8 @@ urlpatterns = [
     path("ilustres/obras/", include("polls.urls")),
     path("ilustres/", include("ilustres.urls")),
     path('admin/', admin.site.urls),
-    path('docs/', include_docs_urls(title='My API title')),
+    path('schema/', SpectacularAPIView.as_view(), name='schema'),
+    path('docs/', SpectacularSwaggerView.as_view(url_name='schema'), name='swagger-ui'),
     path('accounts/', include('allauth.urls')),
     path('payments/', include('payments.urls')),
     path('reserva_ya/', include('reserva_ya.urls')),

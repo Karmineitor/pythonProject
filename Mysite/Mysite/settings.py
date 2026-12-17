@@ -48,7 +48,7 @@ INSTALLED_APPS = [
     "django_icons",
     "django_bootstrap5",
     "rest_framework",
-    "coreapi",
+    "drf_spectacular",
     'django.contrib.sites',
     'django.contrib.sitemaps',
     'allauth',
@@ -153,7 +153,13 @@ DJANGO_ICONS = {
     },
 }
 REST_FRAMEWORK = {
-    "DEFAULT_SCHEMA_CLASS": "rest_framework.schemas.coreapi.AutoSchema",
+    "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
+}
+
+SPECTACULAR_SETTINGS = {
+    "TITLE": "Personajes Ilustres API",
+    "VERSION": "1.0.0",
+    "SERVE_INCLUDE_SCHEMA": False,
 }
 
 SITE_ID = config('SITE_ID', default=2, cast=int)
