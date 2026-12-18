@@ -1,6 +1,6 @@
 {% extends "base_hefestosoft.html" %}
 {% block title %}Hefestosoft | Desarrollo Web para Pymes Mexicanas{% endblock %}
-{% block meta_description %}Creamos sitios web de alto rendimiento para pequeñas y medianas empresas en México. Precios desde $3,000 MXN. Aceptamos diseños en Canva.{% endblock %}
+{% block meta_description %}Creamos sitios web de alto rendimiento para pequeñas y medianas empresas en México. Precios desde $1,200 MXN. Aceptamos diseños en Canva.{% endblock %}
 
 {% block extra_head %}
 <style>
@@ -33,23 +33,170 @@
     animation: slideInLeft 0.9s ease-out both;
     animation-delay: 0.2s;
   }
+  .hero-section {
+    background: linear-gradient(135deg, #fff7ed 0%, #ffffff 60%);
+  }
+  .text-slate {
+    color: #1e293b;
+  }
+  .text-orange {
+    color: #F97316;
+  }
+  .hero-lead {
+    max-width: 560px;
+    margin: 0 auto;
+  }
+  .btn.hero-cta,
+  .btn.hero-cta:hover,
+  .btn.hero-cta:focus,
+  .btn.hero-cta:active {
+    background: #F97316;
+    border: none;
+    border-radius: 8px;
+  }
+  .animate-up.animation-delay-0 {
+    animation-delay: 0s;
+  }
+  .animate-up.animation-delay-15 {
+    animation-delay: 0.15s;
+  }
+  .animate-up.animation-delay-10 {
+    animation-delay: 0.1s;
+  }
+  .animate-up.animation-delay-20 {
+    animation-delay: 0.2s;
+  }
+  .animate-up.animation-delay-30 {
+    animation-delay: 0.3s;
+  }
+  .icon-circle-48 {
+    width: 48px;
+    height: 48px;
+    background: #FFF7ED;
+  }
+  .small-copy {
+    font-size: 0.85rem;
+  }
+  .card.rounded-card {
+    border-radius: 12px;
+  }
+  .icon-circle-64 {
+    width: 64px;
+    height: 64px;
+    background: #FFF7ED;
+  }
+  .process-card {
+    border-radius: 14px;
+    border: 1px solid #f1f5f9;
+  }
+  .process-number {
+    font-size: 2rem;
+    color: #F97316;
+  }
+  .process-copy {
+    font-size: 0.88rem;
+  }
+  .values-section {
+    background: #f8fafc;
+  }
+  .value-card {
+    border-radius: 14px;
+    min-height: 280px;
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+  }
+  .value-card-collaboration {
+    background-image:
+      linear-gradient(to bottom, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.65) 100%),
+      url('https://images.unsplash.com/photo-1600880292089-90a7e086ee0c?w=600&fit=crop&q=80');
+  }
+  .value-card-integrity {
+    background-image:
+      linear-gradient(to bottom, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.65) 100%),
+      url('https://images.pexels.com/photos/584179/pexels-photo-584179.jpeg?auto=compress&cs=tinysrgb&w=600');
+  }
+  .value-card-responsibility {
+    background-image:
+      linear-gradient(to bottom, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.65) 100%),
+      url('https://images.unsplash.com/photo-1586473219010-2ffc57b0d282?w=600&fit=crop&q=80');
+  }
+  .value-copy {
+    font-size: 0.88rem;
+    color: rgba(255,255,255,0.85);
+  }
+  .quote-block {
+    max-width: 720px;
+  }
+  .quote-text {
+    color: #1e293b;
+    line-height: 1.7;
+  }
+  .project-icon-circle {
+    width: 52px;
+    height: 52px;
+    background: #FFF7ED;
+  }
+  .contact-section {
+    background: #FFF7ED;
+  }
+  .btn.whatsapp-cta,
+  .btn.whatsapp-cta:hover,
+  .btn.whatsapp-cta:focus,
+  .btn.whatsapp-cta:active {
+    background: #25D366;
+    border: none;
+    border-radius: 8px;
+  }
+  .references-section {
+    background: #f8fafc;
+    border-top: 1px solid #e2e8f0;
+  }
+  .reference-icon {
+    color: #F97316;
+    font-size: 0.85rem;
+  }
+  .reference-label {
+    font-size: 0.85rem;
+  }
+  .reference-chevron {
+    font-size: 0.7rem;
+    transition: transform .2s;
+  }
+  .reference-list {
+    font-size: 0.82rem;
+  }
+  .site-footer {
+    background: #1e293b;
+    color: #94a3b8;
+    font-size: 0.875rem;
+  }
+  .footer-brand {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.4rem;
+  }
+  .footer-border {
+    border-color: #334155 !important;
+  }
+  .footer-version {
+    color: #475569;
+  }
 </style>
 {% endblock %}
 
 {% block content %}
 
 <!-- Hero -->
-<section class="py-5" style="background: linear-gradient(135deg, #fff7ed 0%, #ffffff 60%);">
+<section class="py-5 hero-section">
   <div class="container py-5 text-center">
-    <h1 class="display-4 fw-bold mb-3" style="color: #1e293b;">
-      Creamos tu <span style="color: #F97316;" class="animate-slide">presencia digital</span>
+    <h1 class="display-4 fw-bold mb-3 text-slate">
+      Creamos tu <span class="text-orange animate-slide">presencia digital</span>
     </h1>
-    <p class="lead text-secondary mb-4" style="max-width: 560px; margin: 0 auto;">
+    <p class="lead text-secondary mb-4 hero-lead">
       Sitios web de alto rendimiento y mantenimiento a medida para que tu negocio  <span class="animate-grow">crezca</span>  en línea.
     </p>
     <a href="https://wa.me/525570666812?text=Hola,%20me%20interesa%20un%20servicio%20de%20desarrollo%20web"
-       class="btn btn-lg px-5 py-3 fw-semibold text-white"
-       style="background: #F97316; border: none; border-radius: 8px;"
+       class="btn btn-lg px-5 py-3 fw-semibold text-white hero-cta"
        target="_blank" rel="noopener">
       <i class="fa-brands fa-whatsapp me-2"></i> Cotiza tu proyecto
     </a>
@@ -57,45 +204,42 @@
 </section>
 
 <!-- Diferenciadores -->
-<section class="py-4 border-bottom" style="background:#fff;">
+<section class="py-4 border-bottom bg-white">
   <div class="container">
     <div class="row g-3 text-center justify-content-center">
 
-      <div class="col-md-4 col-sm-6 animate-up" style="animation-delay:0s;">
+      <div class="col-md-4 col-sm-6 animate-up animation-delay-0">
         <div class="d-flex align-items-center justify-content-center gap-3 p-3">
-          <span class="d-inline-flex align-items-center justify-content-center rounded-circle flex-shrink-0"
-                style="width:48px;height:48px;background:#FFF7ED;">
-            <i class="fa-solid fa-store" style="color:#F97316;"></i>
+          <span class="d-inline-flex align-items-center justify-content-center rounded-circle flex-shrink-0 icon-circle-48">
+            <i class="fa-solid fa-store text-orange"></i>
           </span>
           <div class="text-start">
-            <div class="fw-semibold" style="color:#1e293b;">Especialistas en Pymes</div>
-            <div class="text-secondary" style="font-size:0.85rem;">Soluciones pensadas para negocios mexicanos</div>
+            <div class="fw-semibold text-slate">Especialistas en Pymes</div>
+            <div class="text-secondary small-copy">Soluciones pensadas para negocios mexicanos</div>
           </div>
         </div>
       </div>
 
-      <div class="col-md-4 col-sm-6 animate-up" style="animation-delay:0.15s;">
+      <div class="col-md-4 col-sm-6 animate-up animation-delay-15">
         <div class="d-flex align-items-center justify-content-center gap-3 p-3">
-          <span class="d-inline-flex align-items-center justify-content-center rounded-circle flex-shrink-0"
-                style="width:48px;height:48px;background:#FFF7ED;">
-            <i class="fa-solid fa-tag" style="color:#F97316;"></i>
+          <span class="d-inline-flex align-items-center justify-content-center rounded-circle flex-shrink-0 icon-circle-48">
+            <i class="fa-solid fa-tag text-orange"></i>
           </span>
           <div class="text-start">
-            <div class="fw-semibold" style="color:#1e293b;">Desde $3,000 MXN</div>
-            <div class="text-secondary" style="font-size:0.85rem;">Precios accesibles sin sacrificar calidad</div>
+            <div class="fw-semibold text-slate">Desde $1,200 MXN</div>
+            <div class="text-secondary small-copy">Precios accesibles sin sacrificar calidad</div>
           </div>
         </div>
       </div>
 
-      <div class="col-md-4 col-sm-6 animate-up" style="animation-delay:0.3s;">
+      <div class="col-md-4 col-sm-6 animate-up animation-delay-30">
         <div class="d-flex align-items-center justify-content-center gap-3 p-3">
-          <span class="d-inline-flex align-items-center justify-content-center rounded-circle flex-shrink-0"
-                style="width:48px;height:48px;background:#FFF7ED;">
-            <i class="fa-solid fa-paintbrush" style="color:#F97316;"></i>
+          <span class="d-inline-flex align-items-center justify-content-center rounded-circle flex-shrink-0 icon-circle-48">
+            <i class="fa-solid fa-paintbrush text-orange"></i>
           </span>
           <div class="text-start">
-            <div class="fw-semibold" style="color:#1e293b;">Aceptamos diseños Canva</div>
-            <div class="text-secondary" style="font-size:0.85rem;">Trae tu diseño y lo convertimos en realidad</div>
+            <div class="fw-semibold text-slate">Aceptamos diseños Canva</div>
+            <div class="text-secondary small-copy">Trae tu diseño y lo convertimos en realidad</div>
           </div>
         </div>
       </div>
@@ -111,12 +255,11 @@
     <p class="text-center text-secondary mb-5">Todo lo que necesitas para estar en línea</p>
     <div class="row g-4 justify-content-center">
 
-      <div class="col-md-4 animate-up" style="animation-delay:0s;">
-        <div class="card h-100 border-0 shadow-sm text-center p-4" style="border-radius: 12px;">
+      <div class="col-md-4 animate-up animation-delay-0">
+        <div class="card h-100 border-0 shadow-sm text-center p-4 rounded-card">
           <div class="mb-3">
-            <span class="d-inline-flex align-items-center justify-content-center rounded-circle"
-                  style="width:64px;height:64px;background:#FFF7ED;">
-              <i class="fa-solid fa-laptop-code fa-xl" style="color:#F97316;"></i>
+            <span class="d-inline-flex align-items-center justify-content-center rounded-circle icon-circle-64">
+              <i class="fa-solid fa-laptop-code fa-xl text-orange"></i>
             </span>
           </div>
           <h5 class="fw-bold">Sitios Web</h5>
@@ -124,12 +267,11 @@
         </div>
       </div>
 
-      <div class="col-md-4 animate-up" style="animation-delay:0.15s;">
-        <div class="card h-100 border-0 shadow-sm text-center p-4" style="border-radius: 12px;">
+      <div class="col-md-4 animate-up animation-delay-15">
+        <div class="card h-100 border-0 shadow-sm text-center p-4 rounded-card">
           <div class="mb-3">
-            <span class="d-inline-flex align-items-center justify-content-center rounded-circle"
-                  style="width:64px;height:64px;background:#FFF7ED;">
-              <i class="fa-solid fa-code fa-xl" style="color:#F97316;"></i>
+            <span class="d-inline-flex align-items-center justify-content-center rounded-circle icon-circle-64">
+              <i class="fa-solid fa-code fa-xl text-orange"></i>
             </span>
           </div>
           <h5 class="fw-bold">Aplicaciones Web</h5>
@@ -137,12 +279,11 @@
         </div>
       </div>
 
-      <div class="col-md-4 animate-up" style="animation-delay:0.3s;">
-        <div class="card h-100 border-0 shadow-sm text-center p-4" style="border-radius: 12px;">
+      <div class="col-md-4 animate-up animation-delay-30">
+        <div class="card h-100 border-0 shadow-sm text-center p-4 rounded-card">
           <div class="mb-3">
-            <span class="d-inline-flex align-items-center justify-content-center rounded-circle"
-                  style="width:64px;height:64px;background:#FFF7ED;">
-              <i class="fa-solid fa-wrench fa-xl" style="color:#F97316;"></i>
+            <span class="d-inline-flex align-items-center justify-content-center rounded-circle icon-circle-64">
+              <i class="fa-solid fa-wrench fa-xl text-orange"></i>
             </span>
           </div>
           <h5 class="fw-bold">Mantenimiento</h5>
@@ -155,41 +296,41 @@
 </section>
 
 <!-- Proceso -->
-<section id="proceso" class="py-5" style="background:#fff;">
+<section id="proceso" class="py-5 bg-white">
   <div class="container">
-    <h2 class="text-center fw-bold mb-2" style="color:#1e293b;">Nuestro Proceso</h2>
+    <h2 class="text-center fw-bold mb-2 text-slate">Nuestro Proceso</h2>
     <p class="text-center text-secondary mb-5">Así trabajamos contigo, paso a paso</p>
     <div class="row g-4 justify-content-center">
 
-      <div class="col-md-3 col-sm-6 animate-up" style="animation-delay:0s;">
-        <div class="text-center p-4 h-100" style="border-radius:14px; border: 1px solid #f1f5f9;">
-          <div class="fw-bold mb-3" style="font-size:2rem; color:#F97316;">01</div>
+      <div class="col-md-3 col-sm-6 animate-up animation-delay-0">
+        <div class="text-center p-4 h-100 process-card">
+          <div class="fw-bold mb-3 process-number">01</div>
           <h6 class="fw-bold mb-2">Diagnóstico</h6>
-          <p class="text-secondary mb-0" style="font-size:0.88rem;">Una plática sin presión. Identifiquemos qué funciona, qué no y cuáles son tus objetivos.</p>
+          <p class="text-secondary mb-0 process-copy">Una plática sin presión. Identifiquemos qué funciona, qué no y cuáles son tus objetivos.</p>
         </div>
       </div>
 
-      <div class="col-md-3 col-sm-6 animate-up" style="animation-delay:0.1s;">
-        <div class="text-center p-4 h-100" style="border-radius:14px; border: 1px solid #f1f5f9;">
-          <div class="fw-bold mb-3" style="font-size:2rem; color:#F97316;">02</div>
+      <div class="col-md-3 col-sm-6 animate-up animation-delay-10">
+        <div class="text-center p-4 h-100 process-card">
+          <div class="fw-bold mb-3 process-number">02</div>
           <h6 class="fw-bold mb-2">Propuesta clara</h6>
-          <p class="text-secondary mb-0" style="font-size:0.88rem;">Te entregamos un documento claro con el alcance, el costo y los tiempos — sin tecnicismos. Lo que ves es lo que pagas.</p>
+          <p class="text-secondary mb-0 process-copy">Te entregamos un documento claro con el alcance, el costo y los tiempos — sin tecnicismos. Lo que ves es lo que pagas.</p>
         </div>
       </div>
 
-      <div class="col-md-3 col-sm-6 animate-up" style="animation-delay:0.2s;">
-        <div class="text-center p-4 h-100" style="border-radius:14px; border: 1px solid #f1f5f9;">
-          <div class="fw-bold mb-3" style="font-size:2rem; color:#F97316;">03</div>
+      <div class="col-md-3 col-sm-6 animate-up animation-delay-20">
+        <div class="text-center p-4 h-100 process-card">
+          <div class="fw-bold mb-3 process-number">03</div>
           <h6 class="fw-bold mb-2">Desarrollo iterativo</h6>
-          <p class="text-secondary mb-0" style="font-size:0.88rem;">Avances reales desde la primera semana. Visibilidad total del proceso en cada etapa.</p>
+          <p class="text-secondary mb-0 process-copy">Avances reales desde la primera semana. Visibilidad total del proceso en cada etapa.</p>
         </div>
       </div>
 
-      <div class="col-md-3 col-sm-6 animate-up" style="animation-delay:0.3s;">
-        <div class="text-center p-4 h-100" style="border-radius:14px; border: 1px solid #f1f5f9;">
-          <div class="fw-bold mb-3" style="font-size:2rem; color:#F97316;">04</div>
+      <div class="col-md-3 col-sm-6 animate-up animation-delay-30">
+        <div class="text-center p-4 h-100 process-card">
+          <div class="fw-bold mb-3 process-number">04</div>
           <h6 class="fw-bold mb-2">Entrega y soporte</h6>
-          <p class="text-secondary mb-0" style="font-size:0.88rem;">Te capacitamos y nos aseguramos que todo funcione. No desaparecemos al cerrar el proyecto — seguiremos disponibles.</p>
+          <p class="text-secondary mb-0 process-copy">Te capacitamos y nos aseguramos que todo funcione. No desaparecemos al cerrar el proyecto — seguiremos disponibles.</p>
         </div>
       </div>
 
@@ -198,39 +339,39 @@
 </section>
 
 <!-- Valores -->
-<section id="valores" class="py-5" style="background: #f8fafc;">
+<section id="valores" class="py-5 values-section">
   <div class="container py-3">
-    <h2 class="text-center fw-bold mb-2" style="color:#1e293b;">Nuestros Valores</h2>
+    <h2 class="text-center fw-bold mb-2 text-slate">Nuestros Valores</h2>
     <p class="text-center text-secondary mb-5">Los principios que guían cada proyecto</p>
     <div class="row g-4 justify-content-center">
 
       <div class="col-md-4">
-        <div class="h-100 text-white p-4 d-flex flex-column justify-content-end" style="border-radius:14px; min-height:280px; background: linear-gradient(to bottom, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.65) 100%), url('https://images.unsplash.com/photo-1600880292089-90a7e086ee0c?w=600&fit=crop&q=80') center/cover no-repeat;">
+        <div class="h-100 text-white p-4 d-flex flex-column justify-content-end value-card value-card-collaboration">
           <div class="mb-2">
-            <i class="fa-solid fa-handshake fa-lg" style="color:#F97316;"></i>
+            <i class="fa-solid fa-handshake fa-lg text-orange"></i>
           </div>
           <h5 class="fw-bold mb-1">Colaboración</h5>
-          <p class="mb-0" style="font-size:0.88rem; color:rgba(255,255,255,0.85);">Trabajamos junto a ti, no solo para ti. Tu visión y nuestro conocimiento técnico construyen mejores resultados.</p>
+          <p class="mb-0 value-copy">Trabajamos junto a ti, no solo para ti. Tu visión y nuestro conocimiento técnico construyen mejores resultados.</p>
         </div>
       </div>
 
       <div class="col-md-4">
-        <div class="h-100 text-white p-4 d-flex flex-column justify-content-end" style="border-radius:14px; min-height:280px; background: linear-gradient(to bottom, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.65) 100%), url('https://images.pexels.com/photos/584179/pexels-photo-584179.jpeg?auto=compress&cs=tinysrgb&w=600') center/cover no-repeat;">
+        <div class="h-100 text-white p-4 d-flex flex-column justify-content-end value-card value-card-integrity">
           <div class="mb-2">
-            <i class="fa-solid fa-scale-balanced fa-lg" style="color:#F97316;"></i>
+            <i class="fa-solid fa-scale-balanced fa-lg text-orange"></i>
           </div>
           <h5 class="fw-bold mb-1">Integridad</h5>
-          <p class="mb-0" style="font-size:0.88rem; color:rgba(255,255,255,0.85);">Somos transparentes en tiempos, costos y alcances. Sin sorpresas: lo que acordamos, lo cumplimos.</p>
+          <p class="mb-0 value-copy">Somos transparentes en tiempos, costos y alcances. Sin sorpresas: lo que acordamos, lo cumplimos.</p>
         </div>
       </div>
 
       <div class="col-md-4">
-        <div class="h-100 text-white p-4 d-flex flex-column justify-content-end" style="border-radius:14px; min-height:280px; background: linear-gradient(to bottom, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.65) 100%), url('https://images.unsplash.com/photo-1586473219010-2ffc57b0d282?w=600&fit=crop&q=80') center/cover no-repeat;">
+        <div class="h-100 text-white p-4 d-flex flex-column justify-content-end value-card value-card-responsibility">
           <div class="mb-2">
-            <i class="fa-solid fa-circle-check fa-lg" style="color:#F97316;"></i>
+            <i class="fa-solid fa-circle-check fa-lg text-orange"></i>
           </div>
           <h5 class="fw-bold mb-1">Responsabilidad</h5>
-          <p class="mb-0" style="font-size:0.88rem; color:rgba(255,255,255,0.85);">Nos hacemos cargo del resultado final. Cada entrega es revisada, probada y lista para funcionar desde el primer día.</p>
+          <p class="mb-0 value-copy">Nos hacemos cargo del resultado final. Cada entrega es revisada, probada y lista para funcionar desde el primer día.</p>
         </div>
       </div>
 
@@ -241,11 +382,11 @@
 <!-- Cita -->
 <section class="py-5 bg-white">
   <div class="container">
-    <blockquote class="text-center mx-auto" style="max-width: 720px;">
-      <p class="fs-4 fw-light fst-italic mb-3" style="color:#1e293b; line-height:1.7;">
+    <blockquote class="text-center mx-auto quote-block">
+      <p class="fs-4 fw-light fst-italic mb-3 quote-text">
         "La arquitectura de software no se trata de construir sistemas perfectos; se trata de crear sistemas que puedan adaptarse al cambio."
       </p>
-      <footer class="fw-semibold" style="color:#F97316;">— Martin Fowler</footer>
+      <footer class="fw-semibold text-orange">— Martin Fowler</footer>
     </blockquote>
   </div>
 </section>
@@ -253,16 +394,15 @@
 <!-- Proyectos -->
 <section class="py-5 bg-white">
   <div class="container">
-    <h2 class="text-center fw-bold mb-2" style="color:#1e293b;">Proyectos en producción</h2>
+    <h2 class="text-center fw-bold mb-2 text-slate">Proyectos en producción</h2>
     <p class="text-center text-secondary mb-5">Productos reales que hemos construido con las mismas tecnologías que usamos para nuestros clientes.</p>
     <div class="row g-4 justify-content-center">
 
       <div class="col-md-5 animate-up">
-        <div class="card h-100 border-0 shadow-sm p-4" style="border-radius:12px;">
+        <div class="card h-100 border-0 shadow-sm p-4 rounded-card">
           <div class="d-flex align-items-center gap-3 mb-3">
-            <span class="d-inline-flex align-items-center justify-content-center rounded-circle flex-shrink-0"
-                  style="width:52px;height:52px;background:#FFF7ED;">
-              <i class="fa-solid fa-calendar-check fa-lg" style="color:#F97316;"></i>
+            <span class="d-inline-flex align-items-center justify-content-center rounded-circle flex-shrink-0 project-icon-circle">
+              <i class="fa-solid fa-calendar-check fa-lg text-orange"></i>
             </span>
             <h5 class="fw-bold mb-0">Reserva Ya</h5>
           </div>
@@ -271,12 +411,11 @@
         </div>
       </div>
 
-      <div class="col-md-5 animate-up" style="animation-delay:0.15s;">
-        <div class="card h-100 border-0 shadow-sm p-4" style="border-radius:12px;">
+      <div class="col-md-5 animate-up animation-delay-15">
+        <div class="card h-100 border-0 shadow-sm p-4 rounded-card">
           <div class="d-flex align-items-center gap-3 mb-3">
-            <span class="d-inline-flex align-items-center justify-content-center rounded-circle flex-shrink-0"
-                  style="width:52px;height:52px;background:#FFF7ED;">
-              <i class="fa-solid fa-star fa-lg" style="color:#F97316;"></i>
+            <span class="d-inline-flex align-items-center justify-content-center rounded-circle flex-shrink-0 project-icon-circle">
+              <i class="fa-solid fa-star fa-lg text-orange"></i>
             </span>
             <h5 class="fw-bold mb-0">Personajes Ilustres</h5>
           </div>
@@ -290,13 +429,12 @@
 </section>
 
 <!-- CTA final -->
-<section id="contacto" class="py-5" style="background: #FFF7ED;">
+<section id="contacto" class="py-5 contact-section">
   <div class="container text-center py-4">
     <h2 class="fw-bold mb-3">¿Listo para empezar?</h2>
     <p class="text-secondary mb-4">Escríbenos por WhatsApp y te respondemos a la brevedad.</p>
     <a href="https://wa.me/525570666812?text=Hola,%20me%20interesa%20un%20servicio%20de%20desarrollo%20web"
-       class="btn btn-lg px-5 py-3 fw-semibold text-white"
-       style="background: #25D366; border: none; border-radius: 8px;"
+       class="btn btn-lg px-5 py-3 fw-semibold text-white whatsapp-cta"
        target="_blank" rel="noopener">
       <i class="fa-brands fa-whatsapp me-2"></i> Enviar mensaje
     </a>
@@ -304,7 +442,7 @@
 </section>
 
 <!-- Referencias -->
-<section class="py-3" style="background:#f8fafc; border-top:1px solid #e2e8f0;">
+<section class="py-3 references-section">
   <div class="container">
     <button class="btn btn-link text-secondary text-decoration-none p-0 d-flex align-items-center gap-2"
             type="button"
@@ -312,12 +450,12 @@
             data-bs-target="#referencias-panel"
             aria-expanded="false"
             aria-controls="referencias-panel">
-      <i class="fa-solid fa-bookmark" style="color:#F97316; font-size:0.85rem;"></i>
-      <span style="font-size:0.85rem;">Referencias</span>
-      <i class="fa-solid fa-chevron-down" style="font-size:0.7rem; transition:transform .2s;" id="ref-chevron"></i>
+      <i class="fa-solid fa-bookmark reference-icon"></i>
+      <span class="reference-label">Referencias</span>
+      <i class="fa-solid fa-chevron-down reference-chevron" id="ref-chevron"></i>
     </button>
     <div class="collapse mt-2" id="referencias-panel">
-      <ul class="list-unstyled mb-0 ps-1" style="font-size:0.82rem;">
+      <ul class="list-unstyled mb-0 ps-1 reference-list">
         <li><a href="https://land-book.com/" target="_blank" rel="noopener" class="text-secondary">land-book.com</a></li>
       </ul>
     </div>
@@ -325,15 +463,15 @@
 </section>
 
 <!-- Footer -->
-<footer class="py-5" style="background:#1e293b; color:#94a3b8; font-size:0.875rem;">
+<footer class="py-5 site-footer">
   <div class="container">
     <div class="row g-4 mb-4">
 
       <div class="col-md-4">
-        <div class="fw-bold text-white mb-2" style="font-family:'Dancing Script',cursive; font-size:1.4rem;">
+        <div class="fw-bold text-white mb-2 footer-brand">
           🔥 Hefestosoft
         </div>
-        <p class="mb-0">Desarrollo web para Pymes mexicanas. Sitios de alto rendimiento desde $3,000 MXN.</p>
+        <p class="mb-0">Desarrollo web para Pymes mexicanas. Sitios de alto rendimiento desde $1,200 MXN.</p>
       </div>
 
       <div class="col-md-4">
@@ -357,8 +495,8 @@
       </div>
 
     </div>
-    <div class="border-top pt-3 text-center" style="border-color:#334155 !important;">
-      © 2025 Hefestosoft · Todos los derechos reservados · <span style="color:#475569;">v1.0.2</span>
+    <div class="border-top pt-3 text-center footer-border">
+      © 2025 Hefestosoft · Todos los derechos reservados · <span class="footer-version">v1.0.3</span>
     </div>
   </div>
 </footer>
